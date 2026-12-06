@@ -3,12 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sponsor a Track – Spino Ghost Racing</title>
-<meta name="description" content="Put your name trackside in Spino Ghost Racing. Redeem a free 7-day sponsor board code and preview exactly where it lands on any track or championship stage.">
+<title>Put Your Name on the Track – Spino Ghost Racing</title>
+<meta name="apple-itunes-app" content="app-id=6753791318">
+<meta name="description" content="Put a trackside billboard or tarmac banner right inside Spino Ghost Racing — live for every racer. Preview your exact spot on any track or championship stage, then race past it on iPhone, iPad and Android.">
+<link rel="canonical" href="https://spinoghostracing.com/sponsor/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f1015">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spino Ghost Racing">
+<meta property="og:url" content="https://spinoghostracing.com/sponsor/">
+<meta property="og:title" content="Put Your Name on the Track – Spino Ghost Racing">
+<meta property="og:description" content="Claim a 7-day billboard or road banner inside Spino Ghost Racing — live for every player. Preview your exact spot on any circuit or championship stage.">
+<meta property="og:image" content="https://spinoghostracing.com/sponsor/og.jpg?v=1">
+<meta property="og:image:secure_url" content="https://spinoghostracing.com/sponsor/og.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Put your name on the track in Spino Ghost Racing: in-game phones showing a road tarmac banner and a trackside billboard.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Put Your Name on the Track – Spino Ghost Racing">
+<meta name="twitter:description" content="Claim a 7-day trackside billboard or road banner in Spino Ghost Racing. Live track preview — zero ad networks, free on iOS & Android.">
+<meta name="twitter:image" content="https://spinoghostracing.com/sponsor/og.jpg?v=1">
+<meta name="twitter:image:alt" content="Put your name on the track in Spino Ghost Racing: in-game road banner and trackside billboard.">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-display:swap;src:url(../fonts/BarlowCondensed-BlackItalic.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed Black";font-weight:900;font-style:normal;font-display:swap;src:url(../fonts/BarlowCondensed-Black.ttf) format("truetype")}
@@ -25,45 +47,94 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 15px/1.5 var(--body);overflow-x:hidden;background:
-  radial-gradient(860px 460px at 80% 30px,rgba(232,52,47,.18),transparent 62%) no-repeat,
-  radial-gradient(640px 440px at 10% 720px,rgba(245,197,24,.07),transparent 60%) no-repeat,var(--bg)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 16px/1.52 var(--body);overflow-x:hidden;background:
+  radial-gradient(960px 560px at 78% 40px,rgba(232,52,47,.25),transparent 62%) no-repeat,
+  radial-gradient(720px 520px at 8% 920px,rgba(245,197,24,.08),transparent 62%) no-repeat,
+  radial-gradient(840px 520px at 88% 1800px,rgba(232,52,47,.14),transparent 62%) no-repeat,var(--bg)}
+img,video{display:block;max-width:100%}
 a{color:inherit}
-.wrap{width:min(1200px,100%);margin:0 auto;padding:0 16px}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:0 16px}
 @media(min-width:700px){.wrap{padding:0 28px}}
-h1,h2,h3{font-family:var(--display);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.01em;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.008em;margin:0}
 .red{color:var(--red)}
 .gold{color:var(--gold)}
+.stroke{width:50px;height:6px;border-radius:3px;background:var(--gold);margin:0 0 14px}
 
 /* HEADER */
-.top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;border-bottom:1px solid var(--edge)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
 .brandmark{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.brandmark img{width:46px;height:auto;flex:none}
-.brandmark span{font:900 italic 21px/1 var(--display);text-transform:uppercase;white-space:nowrap}
-.backlink{font:600 13px/1 var(--body);color:var(--soft);text-decoration:none;padding:9px 13px;border-radius:10px;background:var(--panel);border:1px solid var(--edge)}
-.backlink:hover{border-color:rgba(255,255,255,.22)}
+.brandmark img{width:52px;height:auto;flex:none}
+.brandmark span{font:900 italic 22px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font:900 italic 17px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.nav-cta:hover{filter:brightness(1.08)}
+.discord{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border-radius:10px;background:#5865f2;color:#fff;text-decoration:none;font:600 14px/1 var(--body)}
+.discord svg{width:18px;height:18px;fill:currentColor}
+.discord:hover{filter:brightness(1.1)}
+@media(max-width:520px){.discord span{display:none}.discord{padding:0 11px}.brandmark img{width:44px}.brandmark span{font-size:19px}}
+@media(min-width:900px){.top-in{min-height:84px}.brandmark img{width:64px}.brandmark span{font-size:26px}}
 
-/* INTRO */
-.intro{padding:22px 0 18px}
-.stroke{width:46px;height:5px;border-radius:3px;background:var(--gold);margin:0 0 10px}
-.intro h1{font-size:clamp(30px,5.2vw,48px);line-height:.94;margin-bottom:8px}
-.intro p{margin:0;color:var(--soft);max-width:56em}
+/* VIP CODE BANNER (only shown when ?code=... is in URL) */
+.code-banner{background:linear-gradient(90deg,rgba(245,197,24,.18),rgba(232,52,47,.16));border-top:1px solid rgba(245,197,24,.35);border-bottom:1px solid rgba(245,197,24,.28);padding:10px 0}
+.code-banner-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 14px/1.3 var(--body)}
+.code-banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,16,21,.75);color:var(--gold);padding:3px 8px;border-radius:6px;border:1px solid rgba(245,197,24,.35);font-size:14px}
+.code-banner a{color:#fff;background:var(--gold);color:#0f1015;text-decoration:none;padding:6px 13px;border-radius:8px;font:900 italic 15px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
 
-/* LAYOUT */
-.grid{display:grid;gap:18px;padding-bottom:56px;align-items:start}
+/* HERO */
+.hero{padding:18px 0 42px}
+.hero .wrap{display:grid;gap:34px;align-items:center}
+.hero-copy{text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(245,197,24,.13);border:1px solid rgba(245,197,24,.32);color:#fde68a;font:600 11px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(42px,10.5vw,74px);line-height:.89;margin:0 0 16px}
+.lede{font-size:clamp(16px,2vw,19px);color:var(--soft);max-width:34em;margin:0 auto 22px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-bottom:20px}
+.btn-hero{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:13px;background:var(--red);color:#fff;text-decoration:none;font:900 italic 22px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;box-shadow:0 12px 32px -10px rgba(232,52,47,.65)}
+.btn-hero:hover{filter:brightness(1.08)}
+.stores{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center}
+.badge{display:block;margin:-11px}
+.badge img{width:176px;height:auto}
+.badge.apple{margin:0}
+.badge.apple img{width:auto;height:46px}
+.facts{list-style:none;padding:0;margin:18px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.facts li{padding:6px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--edge);font:600 12px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:#e3e5ea}
+
+/* DUAL IN-GAME PHONE SHOWCASE */
+.hero-phones{position:relative;display:flex;justify-content:center;align-items:center;min-height:330px;padding:12px 0}
+.phone-shot{width:min(205px,44vw);padding:8px;border-radius:26px;background:#08090d;box-shadow:0 0 0 2px #2c2f3b,0 28px 64px -18px rgba(0,0,0,.85);transition:transform .25s ease}
+.phone-shot img{width:100%;height:auto;border-radius:18px;aspect-ratio:600/1301;object-fit:cover}
+.phone-shot.road{transform:rotate(-5.5deg) translateX(18px) translateY(10px);z-index:1}
+.phone-shot.bb{transform:rotate(4.5deg) translateX(-18px) translateY(-8px);z-index:2;box-shadow:0 0 0 2px rgba(245,197,24,.42),0 34px 72px -16px rgba(232,52,47,.45)}
+.phone-shot:hover{transform:scale(1.03) rotate(0deg);z-index:3}
+.shot-cap{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:rgba(15,16,21,.9);border:1px solid var(--edge);border-radius:999px;padding:5px 13px;font:600 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);white-space:nowrap;z-index:4}
 @media(min-width:960px){
-  .grid{grid-template-columns:430px 1fr;gap:22px}
+  .hero{padding:26px 0 54px}
+  .hero .wrap{grid-template-columns:1.12fr .88fr;gap:40px}
+  .hero-copy{text-align:left}
+  .hero .stroke{margin-left:0}
+  .lede{margin-left:0}
+  .hero-btns,.hero .stores,.hero .facts{justify-content:flex-start}
+  .phone-shot{width:225px}
+}
+
+/* STUDIO SECTION */
+.studio{padding:12px 0 64px}
+.studio-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.studio-head h2{font-size:clamp(30px,5.2vw,46px);line-height:.94}
+.studio-head p{margin:6px 0 0;color:var(--soft);max-width:48em;font-size:15px}
+.grid{display:grid;gap:18px;align-items:start}
+@media(min-width:980px){
+  .grid{grid-template-columns:420px 1fr;gap:22px}
   .preview-col{position:sticky;top:16px}
 }
-.panel{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:18px;box-shadow:0 18px 46px -24px rgba(0,0,0,.65)}
 .panel + .panel{margin-top:14px}
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.sec-head h2{font-size:22px;line-height:1}
+.sec-head h3{font-size:21px;line-height:1}
 .label{display:block;font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 7px}
 .label:first-child{margin-top:0}
 
-/* PILLS & BUTTONS */
+/* PILLS & FORM CONTROLS */
 .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font:600 11px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase}
 .pill.gold{background:rgba(245,197,24,.18);color:#fde68a}
 .pill.green{background:rgba(34,197,94,.18);color:#86efac}
@@ -77,26 +148,26 @@ h1,h2,h3{font-family:var(--display);font-weight:900;font-style:italic;text-trans
 .seg button:disabled{opacity:.35;cursor:not-allowed}
 .swatch{width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.35);display:inline-block;flex:none}
 
-input[type="text"],input[type="search"]{width:100%;background:#0c0d12;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;font:600 15px/1.2 var(--body);outline:none}
+input[type="text"],input[type="search"]{width:100%;background:#0c0d12;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;font:600 15px/1.2 var(--body);outline:none;transition:border-color .12s}
 input[type="text"]:focus,input[type="search"]:focus{border-color:var(--gold)}
-input.board-text{font-family:var(--board);font-size:20px;letter-spacing:.03em;text-transform:uppercase}
+input.board-text{font-family:var(--board);font-size:21px;letter-spacing:.03em;text-transform:uppercase}
 .row{display:flex;gap:8px;align-items:center}
 .row > input{flex:1;min-width:0}
 .btn-sm{appearance:none;border:1px solid rgba(255,255,255,.18);background:var(--panel-2);color:#fff;border-radius:10px;padding:11px 14px;font:600 13px/1.2 var(--body);cursor:pointer;white-space:nowrap}
 .btn-sm:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
 .btn-sm:disabled{opacity:.45;cursor:not-allowed}
-.btn-primary{width:100%;appearance:none;border:0;background:var(--red);color:#fff;border-radius:12px;padding:15px 18px;font:900 italic 22px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;margin-top:14px;transition:filter .12s,opacity .12s}
+.btn-primary{width:100%;appearance:none;border:0;background:var(--red);color:#fff;border-radius:12px;padding:15px 18px;font:900 italic 22px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;margin-top:12px;transition:filter .12s,opacity .12s}
 .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
 .btn-primary:disabled{opacity:.42;cursor:not-allowed}
-.hint{font-size:12px;color:var(--dim);margin:6px 0 0}
-.status-line{margin-top:10px;font-size:13px;font-weight:600;min-height:20px}
+.hint{font-size:12px;color:var(--dim);margin:6px 0 0;line-height:1.45}
+.status-line{margin-top:9px;font-size:13px;font-weight:600;min-height:19px}
 .status-line.ok{color:#86efac}
 .status-line.err{color:#fca5a5}
 .status-line.warn{color:#fde68a}
 
-/* TRACK / CUP PICKER LIST */
-.list{max-height:250px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:6px;padding-right:2px}
-.item{appearance:none;width:100%;text-align:left;background:#111219;border:1px solid var(--edge);border-radius:11px;padding:10px 12px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .12s,background .12s}
+/* PICKER LIST */
+.list{max-height:220px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.item{appearance:none;width:100%;text-align:left;background:#111219;border:1px solid var(--edge);border-radius:11px;padding:9px 12px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:border-color .12s,background .12s}
 .item:hover{border-color:rgba(255,255,255,.24);background:#151721}
 .item.on{border-color:var(--gold);background:rgba(245,197,24,.09)}
 .item-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -110,17 +181,27 @@ input.board-text{font-family:var(--board);font-size:20px;letter-spacing:.03em;te
 .stage-btn.on{border-color:var(--gold);background:rgba(245,197,24,.11)}
 .stage-btn:disabled{opacity:.45;cursor:not-allowed}
 
+/* NO-CODE CONVERSION BOX */
+.nocode-box{margin-top:14px;padding:13px 14px;border-radius:13px;background:linear-gradient(145deg,rgba(232,52,47,.10),rgba(17,18,25,.95));border:1px solid rgba(255,255,255,.10)}
+.nocode-box b{display:block;font-size:13px;color:#fff;margin-bottom:3px}
+.nocode-box p{margin:0 0 10px;font-size:12px;color:var(--soft);line-height:1.45}
+.mini-stores{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mini-stores a{display:block}
+.mini-stores img{height:36px;width:auto}
+
 /* PREVIEW CANVASES */
 .preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.preview-title{font-family:var(--display);font-weight:900;font-style:italic;font-size:28px;line-height:.95;text-transform:uppercase}
+.preview-title{font-family:var(--display);font-weight:900;font-style:italic;font-size:30px;line-height:.95;text-transform:uppercase}
 .preview-sub{font-size:13px;color:var(--dim);margin-top:3px}
+.race-link{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:rgba(232,52,47,.16);border:1px solid rgba(232,52,47,.42);color:#fca5a5;text-decoration:none;font:600 12px/1.1 var(--body);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.race-link:hover{background:var(--red);color:#fff;border-color:var(--red)}
 .canvases{display:grid;gap:12px}
-@media(min-width:680px){.canvases{grid-template-columns:1.25fr .95fr}}
-.canvas-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#101218}
-.canvas-card canvas{display:block;width:100%;height:320px}
-@media(max-width:679px){.canvas-card canvas{height:240px}}
-.canvas-tag{position:absolute;left:10px;top:10px;background:rgba(15,16,21,.84);border:1px solid var(--edge);border-radius:999px;padding:4px 10px;font:600 11px/1.1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);pointer-events:none}
-.canvas-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:rgba(15,16,21,.76);font:600 14px/1.4 var(--body);color:var(--soft)}
+@media(min-width:680px){.canvases{grid-template-columns:1.3fr .9fr}}
+.canvas-card{position:relative;border-radius:15px;overflow:hidden;border:1px solid var(--edge);background:#101218}
+.canvas-card canvas{display:block;width:100%;height:360px}
+@media(max-width:679px){.canvas-card canvas{height:245px}}
+.canvas-tag{position:absolute;left:10px;top:10px;background:rgba(15,16,21,.86);border:1px solid var(--edge);border-radius:999px;padding:4px 10px;font:600 11px/1.1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);pointer-events:none}
+.canvas-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:rgba(15,16,21,.78);font:600 14px/1.4 var(--body);color:var(--soft)}
 .spot-bar{margin-top:12px;padding:11px 14px;border-radius:12px;background:#111219;border:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
 .spot-bar b{color:#fff}
 .existing-list{margin-top:12px;font-size:12px;color:var(--dim)}
@@ -128,168 +209,287 @@ input.board-text{font-family:var(--board);font-size:20px;letter-spacing:.03em;te
 .existing-chip{padding:4px 9px;border-radius:8px;background:#111219;border:1px solid var(--edge);color:var(--soft);font:600 12px/1.2 var(--body)}
 
 /* SUCCESS CARD */
-.success-card{background:linear-gradient(155deg,rgba(34,197,94,.16),rgba(23,24,32,.96) 55%);border:1px solid rgba(34,197,94,.42);border-radius:16px;padding:18px;margin-top:14px}
-.success-card h3{font-size:26px;color:#86efac;margin-bottom:6px}
-.success-card p{margin:0 0 12px;color:var(--soft);font-size:14px}
-.open-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:11px;background:var(--red);color:#fff;text-decoration:none;font:900 italic 19px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-right:8px}
+.success-card{background:linear-gradient(155deg,rgba(34,197,94,.18),rgba(23,24,32,.98) 55%);border:1px solid rgba(34,197,94,.45);border-radius:16px;padding:18px;margin-top:14px}
+.success-card h3{font-size:27px;color:#86efac;margin-bottom:6px}
+.success-card p{margin:0 0 14px;color:var(--soft);font-size:14px}
+.success-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.open-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:11px;background:var(--red);color:#fff;text-decoration:none;font:900 italic 19px/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
 .open-btn:hover{filter:brightness(1.08)}
-.store-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.store-row img{height:38px;width:auto;display:block}
+.share-x{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 15px;border-radius:11px;background:#0a0b0e;border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font:600 13px/1 var(--body)}
+.share-x:hover{border-color:#fff}
+
+/* APP CONVERSION BAND */
+.app-band{padding:36px 0 72px;border-top:1px solid var(--edge)}
+.app-grid{display:grid;gap:34px;align-items:center}
+.app-copy h2{font-size:clamp(34px,6.5vw,56px);line-height:.91;margin-bottom:14px}
+.app-copy .lede{margin:0 0 22px;max-width:34em}
+.pitch-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+.pitch-list li{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px 16px}
+.pitch-list strong{display:block;font-family:var(--display);font-weight:900;font-style:italic;font-size:21px;line-height:1;text-transform:uppercase;color:#fff;margin-bottom:4px}
+.pitch-list span{color:#c6c9d0;font-size:14px}
+.app-media{display:flex;justify-content:center}
+.trailer-phone{width:min(276px,72vw);padding:10px;border-radius:26px;background:#060609;box-shadow:0 0 0 2px #2a2c36,0 38px 84px -22px rgba(232,52,47,.48)}
+.trailer-phone video{width:100%;height:auto;aspect-ratio:540/1170;object-fit:contain;border-radius:12px;background:#11131a}
+@media(min-width:900px){
+  .app-grid{grid-template-columns:1.15fr .85fr;gap:48px}
+  .app-copy .stores{justify-content:flex-start}
+}
+
+/* FOOTER */
+footer{padding:28px 0 40px;background:#0b0c10;color:var(--dim);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:10px}
+footer a{color:var(--soft);text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer p{margin:0}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap top-in">
-    <a class="brandmark" href="../">
+    <a class="brandmark" href="../" aria-label="Spino Ghost Racing">
       <img src="../assets/spino.svg" width="1507" height="1015" alt="">
       <span>Spino Ghost <span class="red">Racing</span></span>
     </a>
-    <a class="backlink" href="../">← Back to game</a>
+    <div class="top-actions">
+      <a class="nav-cta" href="#get-app">Get the Game</a>
+      <a class="discord" href="https://discord.gg/UFEKDDR4n9" aria-label="Join our Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="intro">
-    <div class="stroke"></div>
-    <h1>Sponsor a <span class="red">Track</span></h1>
-    <p>Redeem a free 7-day sponsor code to put your name on the tarmac or trackside — auto-live for every player in-game, with an exact live preview of where your board stands.</p>
+<div class="code-banner" id="code-banner" hidden>
+  <div class="wrap code-banner-in">
+    <span>Free 7-day sponsor code loaded: <code id="banner-code"></code> — <span id="banner-note">verifying…</span></span>
+    <a href="#studio">Claim Your Spot ↓</a>
+  </div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">No Ad Networks · Player-Owned Trackside Ads</span>
+        <h1>Put Your Name<br><span class="red">On The Track.</span></h1>
+        <p class="lede">Spino Ghost Racing is a free 2D arcade ghost racer with zero pop-up ads. Instead, real people put their handle, brand, or shout right onto the tarmac and trackside billboards — seen by every player racing that circuit.</p>
+        <div class="hero-btns">
+          <a class="btn-hero" href="#studio" id="hero-design-cta">Preview Your Board ↓</a>
+        </div>
+        <div class="stores">
+          <a class="badge apple" href="https://apps.apple.com/app/spino-ghost-racing/id6753791318"><img src="../assets/app-store-badge.svg" width="165" height="55" alt="Download on the App Store"></a>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.indest.spinoghostracing"><img src="../assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>
+        </div>
+        <ul class="facts"><li>Free to Play</li><li>Zero Ads</li><li>No Sign-In</li><li>iOS &amp; Android</li></ul>
+      </div>
+
+      <div class="hero-phones" aria-label="In-game screenshots of a road banner and a trackside billboard">
+        <div class="phone-shot road">
+          <img src="shot-road.webp" width="600" height="1301" alt="Road banner reading HAIRPINS ARE LIFE painted on red desert tarmac">
+        </div>
+        <div class="phone-shot bb">
+          <img src="shot-billboard.webp" width="600" height="1301" alt="Trackside billboard reading NEVER BRAKE beside a drifting car">
+        </div>
+        <span class="shot-cap">Real in-game screenshots</span>
+      </div>
+    </div>
   </section>
 
-  <div class="grid">
-    <!-- LEFT: FORM CONTROLS -->
-    <div class="controls-col">
-      <!-- VOUCHER CODE -->
-      <div class="panel">
-        <div class="sec-head">
-          <h2>1. Voucher Code</h2>
-          <span class="pill gold">7 Days · Free</span>
-        </div>
-        <div class="row">
-          <input type="text" id="code-input" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="32">
-          <button type="button" class="btn-sm" id="code-check-btn">Check</button>
-        </div>
-        <div class="status-line" id="code-status"></div>
-        <p class="hint">You can browse tracks and preview placement before entering a code.</p>
-      </div>
-
-      <!-- TRACK / CHAMPIONSHIP PICKER -->
-      <div class="panel">
-        <div class="sec-head">
-          <h2>2. Track or Stage</h2>
-          <span class="pill grey" id="catalog-count">Loading…</span>
-        </div>
-        <div class="seg" id="mode-seg">
-          <button type="button" data-mode="tracks" class="on">Tracks</button>
-          <button type="button" data-mode="cups">Championships</button>
-        </div>
-        <div style="margin-top:10px">
-          <input type="search" id="search-input" placeholder="Search tracks…">
-        </div>
-        <div class="list" id="picker-list">
-          <div class="hint" style="padding:12px 4px">Loading tracks…</div>
-        </div>
-        <div class="stages-box" id="stages-box" hidden>
-          <div class="label" id="stages-label">Select a stage</div>
-          <div class="stage-list" id="stage-list"></div>
-          <p class="hint">A championship stage's board stands on that stage's track for 7 days, visible to everyone racing the stage and the track.</p>
+  <!-- INTERACTIVE LIVE BOARD STUDIO -->
+  <section class="studio" id="studio">
+    <div class="wrap">
+      <div class="studio-head">
+        <div>
+          <div class="stroke"></div>
+          <h2>Live Track <span class="gold">Studio</span></h2>
+          <p>Pick any real circuit or championship stage below and watch your board appear in the exact spot it will stand in-game.</p>
         </div>
       </div>
 
-      <!-- BOARD DESIGN -->
-      <div class="panel">
-        <div class="sec-head">
-          <h2>3. Your Board</h2>
-          <span class="pill grey" id="room-pill">—</span>
-        </div>
-
-        <span class="label">Placement</span>
-        <div class="seg" id="kind-seg">
-          <button type="button" data-kind="road" class="on">Road Band</button>
-          <button type="button" data-kind="billboard">Billboard</button>
-        </div>
-
-        <span class="label">Size</span>
-        <div class="seg" id="size-seg">
-          <button type="button" data-size="1" class="on">Small 1×</button>
-          <button type="button" data-size="4">Big 4×</button>
-        </div>
-
-        <span class="label">Colours</span>
-        <div class="seg" id="scheme-seg">
-          <button type="button" data-scheme="0" class="on"><span class="swatch" style="background:#b81f24"></span>Red</button>
-          <button type="button" data-scheme="1"><span class="swatch" style="background:#fac729"></span>Night</button>
-          <button type="button" data-scheme="2"><span class="swatch" style="background:#1a57b8"></span>Ocean</button>
-        </div>
-
-        <label class="label" for="board-text">Board text <span style="float:right;color:var(--soft)" id="text-count">0 / 24</span></label>
-        <input type="text" id="board-text" class="board-text" maxlength="24" value="YOUR NAME HERE" placeholder="YOUR NAME HERE" autocomplete="off">
-        <p class="hint">Letters, digits, spaces, and <code>&amp; . - ' ! ?</code> only. Text is screened automatically before going live.</p>
-
-        <label class="label" for="sponsor-name">Sponsor credit (optional)</label>
-        <input type="text" id="sponsor-name" maxlength="32" placeholder="Shown on long-press in-game (defaults to board text)">
-
-        <div class="status-line" id="submit-status"></div>
-        <button type="button" class="btn-primary" id="submit-btn" disabled>Place Board Live (7 Days)</button>
-
-        <div class="success-card" id="success-card" hidden>
-          <h3>Your board is live!</h3>
-          <p id="success-copy"></p>
-          <div>
-            <a class="open-btn" id="open-game-link" href="../">Open in the game</a>
+      <div class="grid">
+        <!-- LEFT: DESIGNER + VOUCHER CLAIM -->
+        <div class="controls-col">
+          <!-- TRACK / CHAMPIONSHIP PICKER -->
+          <div class="panel">
+            <div class="sec-head">
+              <h3>1. Pick a Track or Stage</h3>
+              <span class="pill grey" id="catalog-count">Loading…</span>
+            </div>
+            <div class="seg" id="mode-seg">
+              <button type="button" data-mode="tracks" class="on">Tracks</button>
+              <button type="button" data-mode="cups">Championships</button>
+            </div>
+            <div style="margin-top:10px">
+              <input type="search" id="search-input" placeholder="Search tracks…">
+            </div>
+            <div class="list" id="picker-list">
+              <div class="hint" style="padding:12px 4px">Loading tracks…</div>
+            </div>
+            <div class="stages-box" id="stages-box" hidden>
+              <div class="label" id="stages-label">Select a stage</div>
+              <div class="stage-list" id="stage-list"></div>
+              <p class="hint">A stage board stands on that stage's circuit for 7 days — visible to everyone racing the stage and the track.</p>
+            </div>
           </div>
-          <div class="store-row">
-            <a href="https://apps.apple.com/app/spino-ghost-racing/id6753791318"><img src="../assets/app-store-badge.svg" alt="Download on the App Store"></a>
-            <a href="https://play.google.com/store/apps/details?id=com.indest.spinoghostracing"><img src="../assets/google-play-badge.png" alt="Get it on Google Play"></a>
+
+          <!-- BOARD DESIGN -->
+          <div class="panel">
+            <div class="sec-head">
+              <h3>2. Style Your Board</h3>
+              <span class="pill grey" id="room-pill">—</span>
+            </div>
+
+            <span class="label">Placement</span>
+            <div class="seg" id="kind-seg">
+              <button type="button" data-kind="road" class="on">Road Band</button>
+              <button type="button" data-kind="billboard">Billboard</button>
+            </div>
+
+            <span class="label">Size</span>
+            <div class="seg" id="size-seg">
+              <button type="button" data-size="1" class="on">Small 1×</button>
+              <button type="button" data-size="4">Big 4×</button>
+            </div>
+
+            <span class="label">Colours</span>
+            <div class="seg" id="scheme-seg">
+              <button type="button" data-scheme="0" class="on"><span class="swatch" style="background:#b81f24"></span>Red</button>
+              <button type="button" data-scheme="1"><span class="swatch" style="background:#fac729"></span>Night</button>
+              <button type="button" data-scheme="2"><span class="swatch" style="background:#1a57b8"></span>Ocean</button>
+            </div>
+
+            <label class="label" for="board-text">Board text <span style="float:right;color:var(--soft)" id="text-count">0 / 24</span></label>
+            <input type="text" id="board-text" class="board-text" maxlength="24" value="YOUR NAME HERE" placeholder="YOUR NAME HERE" autocomplete="off">
+            <p class="hint">Letters, digits, spaces, and <code>&amp; . - ' ! ?</code>. Screened automatically — goes live in seconds.</p>
+
+            <label class="label" for="sponsor-name">Sponsor credit (optional)</label>
+            <input type="text" id="sponsor-name" maxlength="32" placeholder="Shown on long-press in-game (defaults to board text)">
+          </div>
+
+          <!-- CLAIM WITH VOUCHER -->
+          <div class="panel" id="claim-panel">
+            <div class="sec-head">
+              <h3>3. Claim Free 7-Day Spot</h3>
+              <span class="pill gold">Auto-Live</span>
+            </div>
+            <div class="row">
+              <input type="text" id="code-input" placeholder="Enter code (e.g. XXXX-XXXX)" autocomplete="off" spellcheck="false" maxlength="32">
+              <button type="button" class="btn-sm" id="code-check-btn">Check</button>
+            </div>
+            <div class="status-line" id="code-status"></div>
+            <div class="status-line" id="submit-status"></div>
+            <button type="button" class="btn-primary" id="submit-btn" disabled>Enter a Code to Place Live</button>
+
+            <div class="nocode-box" id="nocode-box">
+              <b>Don't have a free code?</b>
+              <p>Grab Spino Ghost Racing free on iOS or Android to race ghosts on this track — or put your name trackside directly inside the app (from $0.99).</p>
+              <div class="mini-stores">
+                <a href="https://apps.apple.com/app/spino-ghost-racing/id6753791318"><img src="../assets/app-store-badge.svg" alt="Download on the App Store"></a>
+                <a href="https://play.google.com/store/apps/details?id=com.indest.spinoghostracing"><img src="../assets/google-play-badge.png" alt="Get it on Google Play"></a>
+              </div>
+            </div>
+
+            <div class="success-card" id="success-card" hidden>
+              <h3>Your board is live!</h3>
+              <p id="success-copy"></p>
+              <div class="success-actions">
+                <a class="open-btn" id="open-game-link" href="../">Drive Past It in Game</a>
+                <a class="share-x" id="share-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener">Share on X</a>
+              </div>
+              <div class="mini-stores" style="margin-top:12px">
+                <a href="https://apps.apple.com/app/spino-ghost-racing/id6753791318"><img src="../assets/app-store-badge.svg" alt="Download on the App Store"></a>
+                <a href="https://play.google.com/store/apps/details?id=com.indest.spinoghostracing"><img src="../assets/google-play-badge.png" alt="Get it on Google Play"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: STICKY LIVE PLACEMENT PREVIEW -->
+        <div class="preview-col">
+          <div class="panel">
+            <div class="preview-head">
+              <div>
+                <div class="preview-title" id="preview-title">Select a track</div>
+                <div class="preview-sub" id="preview-sub">Live geometry from the game server</div>
+              </div>
+              <a class="race-link" id="race-track-link" href="#get-app" hidden>Race this track →</a>
+            </div>
+
+            <div class="canvases">
+              <div class="canvas-card">
+                <canvas id="cv-zoom"></canvas>
+                <span class="canvas-tag">Close-up · exact in-game spot</span>
+                <div class="canvas-msg" id="zoom-msg">Pick a track to load its geometry…</div>
+              </div>
+              <div class="canvas-card">
+                <canvas id="cv-full"></canvas>
+                <span class="canvas-tag">Full circuit · beacon = your board</span>
+                <div class="canvas-msg" id="full-msg" hidden></div>
+              </div>
+            </div>
+
+            <div class="spot-bar" id="spot-bar">
+              <span id="spot-desc">Waiting for track…</span>
+              <span class="pill grey" id="spot-lap-pct"></span>
+            </div>
+
+            <p class="hint">Calculated with the exact deterministic slot algorithm shipped in the game. Flip Road/Billboard, Size, or wording to preview different straights.</p>
+
+            <div class="existing-list" id="existing-box" hidden>
+              <div>Currently live on this track:</div>
+              <div class="existing-chips" id="existing-chips"></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- RIGHT: LIVE PLACEMENT PREVIEW -->
-    <div class="preview-col">
-      <div class="panel">
-        <div class="preview-head">
-          <div>
-            <div class="preview-title" id="preview-title">Select a track</div>
-            <div class="preview-sub" id="preview-sub">Live geometry from the game server</div>
-          </div>
-          <span class="pill gold" id="preview-badge" hidden>Live Preview</span>
+  <!-- APP CONVERSION SECTION -->
+  <section class="app-band" id="get-app">
+    <div class="wrap app-grid">
+      <div class="app-copy">
+        <div class="stroke"></div>
+        <h2>Race Past<br><span class="red">Your Own Board.</span></h2>
+        <p class="lede">Download Spino Ghost Racing free on iPhone, iPad, or Android — jump straight into the track you sponsored, beat the ghosts ahead of you, and leave your own lap for everyone else to chase.</p>
+        <ul class="pitch-list">
+          <li><strong>Real ghosts, server-verified</strong><span>Every rival on your grid is a real player's recorded lap, re-simulated on the server. No bots, no rubber-banding.</span></li>
+          <li><strong>Draw &amp; publish your own tracks</strong><span>Sketch a circuit with your finger, drive a clean proof lap, and host multi-stage championship cups.</span></li>
+          <li><strong>Buys attention, never speed</strong><span>Zero third-party ads and no pay-to-win. Sponsor boards and car paint never change how fast you go.</span></li>
+        </ul>
+        <div class="stores">
+          <a class="badge apple" href="https://apps.apple.com/app/spino-ghost-racing/id6753791318"><img src="../assets/app-store-badge.svg" width="165" height="55" alt="Download on the App Store" loading="lazy"></a>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.indest.spinoghostracing"><img src="../assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" loading="lazy"></a>
         </div>
-
-        <div class="canvases">
-          <div class="canvas-card">
-            <canvas id="cv-zoom"></canvas>
-            <span class="canvas-tag">Close-up · exact game spot</span>
-            <div class="canvas-msg" id="zoom-msg">Pick a track to load its geometry…</div>
-          </div>
-          <div class="canvas-card">
-            <canvas id="cv-full"></canvas>
-            <span class="canvas-tag">Full circuit · beacon = your board</span>
-            <div class="canvas-msg" id="full-msg" hidden></div>
-          </div>
-        </div>
-
-        <div class="spot-bar" id="spot-bar">
-          <span id="spot-desc">Waiting for track…</span>
-          <span class="pill grey" id="spot-lap-pct"></span>
-        </div>
-
-        <p class="hint">Placed with the exact deterministic slot algorithm used by the game. Switch Road/Billboard, Size, or wording to preview different straights.</p>
-
-        <div class="existing-list" id="existing-box" hidden>
-          <div>Currently live on this track:</div>
-          <div class="existing-chips" id="existing-chips"></div>
+      </div>
+      <div class="app-media">
+        <div class="trailer-phone">
+          <video class="trailer" autoplay muted loop playsinline preload="metadata" poster="../assets/trailer-tall.webp" aria-label="Spino Ghost Racing gameplay trailer">
+            <source src="../assets/trailer-tall.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="../">Home</a>
+      <a href="https://discord.gg/UFEKDDR4n9">Discord</a>
+      <a href="../terms.html">Terms of use</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../support.html">Support</a>
+    </nav>
+    <p>© 2026 Indest · Spino Ghost Racing</p>
+  </div>
+</footer>
 
 <script src="../mod/config.js"></script>
 <script type="module">
 import {
   cleanTyping, cleanText, parseLevel, layoutBoards, renderTrackCanvas,
-  lapOfOutline, capacityOf
+  lapOfOutline
 } from "./boards.js";
 
 const $ = (s) => document.querySelector(s);
@@ -299,27 +499,25 @@ const SB_KEY = String(cfg.key || "");
 const PER_METRE = 9.3;
 
 const state = {
-  mode: "tracks",          // "tracks" | "cups"
-  tracks: [],              // [{key, name, author, laps, outline, finishers, daily}]
-  cups: [],                // [{id, name, author_name, stages, start_ms, play_ms, break_ms, entrants}]
-  trackMetaCache: new Map(), // key -> {key, name, level_path, outline, laps}
-  levelCache: new Map(),     // key -> parsedTrack
+  mode: "tracks",
+  tracks: [],
+  cups: [],
+  trackMetaCache: new Map(),
+  levelCache: new Map(),
   selectedCup: null,
   selectedStageIdx: 0,
   selectedTrackKey: "",
   selectedTrackName: "",
-  selectedTrackObj: null,    // parsed level
-  existingPlots: [],         // current approved ad_plots for selectedTrackKey
+  selectedTrackObj: null,
+  existingPlots: [],
   layout: null,
   kind: "road",
   size: 1,
   scheme: 0,
-  voucher: null,             // {code, max_size, days, uses_left, expires_at}
-  placedOrderId: "",         // highlights the just-placed live board until edited
+  voucher: null,
+  placedOrderId: "",
   submitting: false,
 };
-
-// ------------------------------------------------------------------ Supabase REST helpers
 
 async function rpc(fn, body = {}) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
@@ -383,6 +581,18 @@ function cupStatus(cup) {
   return { label: "Ended", cls: "grey" };
 }
 
+function deepLinkForCurrent() {
+  if (state.selectedCup) return `https://spinoghostracing.com/c/${state.selectedCup.id}`;
+  if (state.selectedTrackKey.startsWith("pub:")) return `https://spinoghostracing.com/t/${state.selectedTrackKey.slice(4)}`;
+  return "https://spinoghostracing.com/";
+}
+
+function appUriForCurrent() {
+  if (state.selectedCup) return `spinoghostracing://c/${state.selectedCup.id}`;
+  if (state.selectedTrackKey.startsWith("pub:")) return `spinoghostracing://t/${state.selectedTrackKey.slice(4)}`;
+  return "../";
+}
+
 // ------------------------------------------------------------------ Voucher verification
 
 async function checkVoucher(silent = false) {
@@ -394,6 +604,7 @@ async function checkVoucher(silent = false) {
       statusEl.className = "status-line";
       statusEl.textContent = "";
     }
+    $("#nocode-box").hidden = false;
     syncSizeAvailability();
     updateSubmitButton();
     return;
@@ -410,15 +621,25 @@ async function checkVoucher(silent = false) {
       const usesNote = `${data.uses_left} use${data.uses_left === 1 ? "" : "s"} left`;
       statusEl.className = "status-line ok";
       statusEl.textContent = `Valid code · ${data.days} days · ${szNote} · ${usesNote}`;
+      $("#nocode-box").hidden = true;
+      if (!$("#code-banner").hidden) {
+        $("#banner-code").textContent = data.code;
+        $("#banner-note").textContent = `${data.days} days · ${szNote} · ${usesNote}`;
+      }
     } else {
       state.voucher = null;
       statusEl.className = "status-line err";
       statusEl.textContent = data.reason || "Invalid code";
+      $("#nocode-box").hidden = false;
+      if (!$("#code-banner").hidden) {
+        $("#banner-note").textContent = data.reason || "code unavailable";
+      }
     }
   } catch (e) {
     state.voucher = null;
     statusEl.className = "status-line err";
     statusEl.textContent = "Could not reach the server — try again.";
+    $("#nocode-box").hidden = false;
   } finally {
     $("#code-check-btn").disabled = false;
     syncSizeAvailability();
@@ -464,11 +685,13 @@ async function loadCatalog() {
     state.cups = (Array.isArray(cupRows) ? cupRows : []).filter((c) => Array.isArray(c.stages) && c.stages.length > 0);
     renderPickerList();
 
-    // Handle optional deep-link query params (?cup=..., ?track=..., ?code=...)
     const params = new URLSearchParams(location.search);
     const paramCode = params.get("code");
     if (paramCode) {
-      $("#code-input").value = paramCode.trim().toUpperCase();
+      const cleanC = paramCode.trim().toUpperCase();
+      $("#code-input").value = cleanC;
+      $("#banner-code").textContent = cleanC;
+      $("#code-banner").hidden = false;
       checkVoucher();
     }
     const paramCup = params.get("cup");
@@ -568,7 +791,6 @@ async function selectCup(cup) {
   $("#stages-label").textContent = `${cup.name} · pick a stage`;
   $("#stage-list").innerHTML = `<div class="hint">Checking stages…</div>`;
 
-  // Fetch track rows for all stages so we know which ones are pinned in Storage.
   const keys = cup.stages.map((s) => s.key).filter(Boolean);
   const missing = keys.filter((k) => !state.trackMetaCache.has(k));
   if (missing.length) {
@@ -579,7 +801,6 @@ async function selectCup(cup) {
     } catch {}
   }
 
-  // Pick the live stage if one is open, else the first pinned stage.
   let bestIdx = 0;
   for (let i = 0; i < cup.stages.length; i++) {
     const st = stageStatus(cup, i);
@@ -662,7 +883,13 @@ async function selectTrack(trackKey, trackName, _outline, fromCup = false) {
   $("#zoom-msg").textContent = "Loading track geometry & live boards…";
   $("#zoom-msg").hidden = false;
   $("#full-msg").hidden = true;
-  $("#preview-badge").hidden = true;
+  const rl = $("#race-track-link");
+  if (state.selectedCup || trackKey.startsWith("pub:")) {
+    rl.href = deepLinkForCurrent();
+    rl.hidden = false;
+  } else {
+    rl.hidden = true;
+  }
   updateSubmitButton();
 
   const reqKey = trackKey;
@@ -687,7 +914,6 @@ async function selectTrack(trackKey, trackName, _outline, fromCup = false) {
     state.existingPlots = plots;
     const km = (levelObj.lap / PER_METRE / 1000).toFixed(1);
     $("#preview-sub").textContent = `${subPrefix} · ${km} km · ${plots.length} live board${plots.length === 1 ? "" : "s"}`;
-    $("#preview-badge").hidden = false;
     renderExistingList();
     recomputePreview();
   } catch (e) {
@@ -804,7 +1030,7 @@ function updateSubmitButton() {
   if (state.submitting) {
     btn.textContent = "Placing board…";
   } else if (!state.voucher) {
-    btn.textContent = "Enter a voucher code above";
+    btn.textContent = "Enter a Code to Place Live";
   } else if (!state.selectedTrackObj) {
     btn.textContent = "Select a track first";
   } else if (!text) {
@@ -851,30 +1077,18 @@ async function submitBoard() {
     const where = state.selectedCup
       ? `${state.selectedTrackName} (${state.selectedCup.name} · Stage ${state.selectedStageIdx + 1})`
       : state.selectedTrackName;
-    $("#success-copy").textContent = `"${text}" is now standing on ${where} until ${expDate}. Everyone racing it drives past your board.`;
+    $("#success-copy").textContent = `"${text}" is now standing on ${where} until ${expDate}. Open Spino Ghost Racing on your phone to drive past it — everyone racing this track sees your board.`;
 
-    // Deep link straight into the cup or track in the game
-    const openLink = $("#open-game-link");
-    if (state.selectedCup) {
-      openLink.href = `spinoghostracing://c/${state.selectedCup.id}`;
-    } else if (state.selectedTrackKey.startsWith("pub:")) {
-      openLink.href = `spinoghostracing://t/${state.selectedTrackKey.slice(4)}`;
-    } else {
-      openLink.href = "../";
-    }
+    $("#open-game-link").href = appUriForCurrent();
+    const tweetText = `Just put "${text}" trackside on ${state.selectedTrackName} in Spino Ghost Racing — come race past it!`;
+    $("#share-x-link").href = `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(deepLinkForCurrent())}`;
     $("#success-card").hidden = false;
 
-    // Refresh voucher state & live plots on this track
-    if (Number(data.uses_left) <= 0) {
-      state.voucher = null;
-      $("#code-status").className = "status-line warn";
-      $("#code-status").textContent = "Code redeemed (0 uses left).";
-    } else {
-      state.voucher = { ...state.voucher, uses_left: data.uses_left };
-      const szNote = state.voucher.max_size >= 4 ? "Small 1× or Big 4×" : "Small 1× only";
-      $("#code-status").className = "status-line ok";
-      $("#code-status").textContent = `Valid code · ${state.voucher.days} days · ${szNote} · ${data.uses_left} use${data.uses_left === 1 ? "" : "s"} left`;
-    }
+    state.voucher = null;
+    $("#code-status").className = "status-line ok";
+    $("#code-status").textContent = Number(data.uses_left) <= 0
+      ? "Code redeemed (0 uses left)."
+      : `Code redeemed (${data.uses_left} use${data.uses_left === 1 ? "" : "s"} left for others).`;
 
     state.placedOrderId = String(data.order_id || "");
     state.existingPlots = await fetchActivePlots(state.selectedTrackKey).catch(() => state.existingPlots);
@@ -891,6 +1105,9 @@ async function submitBoard() {
 
 // ------------------------------------------------------------------ Event wiring
 
+$("#hero-design-cta").addEventListener("click", () => {
+  setTimeout(() => $("#board-text")?.focus({ preventScroll: true }), 450);
+});
 $("#code-check-btn").onclick = () => checkVoucher();
 $("#code-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); checkVoucher(); } });
 $("#mode-seg").onclick = (e) => {
@@ -974,12 +1191,29 @@ window.addEventListener("resize", () => {
   }
 });
 
-// Re-measure & redraw once BarlowCondensed-Black finishes loading so text widths match Godot!
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     if (state.selectedTrackObj) recomputePreview();
   });
 }
+
+// Auto-play trailer only while visible (respecting reduced motion)
+(() => {
+  const v = document.querySelector(".trailer");
+  if (!v) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.removeAttribute("autoplay");
+    v.pause();
+    return;
+  }
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.2 }).observe(v);
+})();
 
 loadCatalog();
 </script>
