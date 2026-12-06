@@ -116,6 +116,7 @@
   <button data-tab="tracks">Tracks</button>
   <button data-tab="players">Players</button>
   <button data-tab="purchases">Purchases <span id="n-purchases"></span></button>
+  <button data-tab="vouchers">Vouchers <span id="n-vouchers"></span></button>
   <button data-tab="log">Log</button>
 </nav>
 <main id="main"></main>
@@ -274,7 +275,7 @@
     for (const b of $('#nav').querySelectorAll('button')) b.classList.toggle('on', b.dataset.tab === which);
     main.innerHTML = '<div class="empty">Loading…</div>';
     try {
-      await ({ feed, reports, cups, tracks, players, purchases, log })[which]();
+      await ({ feed, reports, cups, tracks, players, purchases, vouchers, log })[which]();
     } catch (e) {
       main.innerHTML = `<div class="empty">${esc(e.message)}</div>`;
     }
@@ -359,6 +360,144 @@
       if (b.dataset.a === 'handle') {
         const note = prompt('What was done (refunded, placed by hand, …):', '');
         if (note !== null) act('handle_purchase', { p_id: b.dataset.t, p_note: note }, 'Purchase handled');
+      }
+    };
+  }
+
+  // FREE 7-DAY SPONSOR VOUCHERS & LIVE BOARDS (web). Mint a limited batch of
+  // codes to hand out, copy ready-to-share spinoghostracing.com/sponsor/?code=
+  // links, revoke unused codes, and take down any live board if needed.
+  let voucherSub = 'codes';
+  let lastMinted = [];
+  const sponsorLink = (code) => `https://spinoghostracing.com/sponsor/?code=${encodeURIComponent(code)}`;
+  async function copyText(text, msg) {
+    try { await navigator.clipboard.writeText(text); toast(msg); }
+    catch { prompt('Copy:', text); }
+  }
+
+  async function vouchers() {
+    const [codes, boards] = await Promise.all([
+      rpc('mod_vouchers', { p_limit: 500 }),
+      rpc('mod_boards', { p_limit: 500 }),
+    ]);
+    const activeCodes = codes.filter((v) => !v.revoked && v.uses < v.max_uses && (!v.expires_at || new Date(v.expires_at) > new Date()));
+    const liveBoards = boards.filter((b) => b.status === 'approved' && new Date(b.expires_at) > new Date());
+    $('#n-vouchers').textContent = activeCodes.length ? `(${activeCodes.length})` : '';
+
+    const sub = `<div class="subtabs">
+      <button data-vsub="codes" class="${voucherSub === 'codes' ? 'on' : ''}">Voucher codes (${activeCodes.length} active / ${codes.length})</button>
+      <button data-vsub="boards" class="${voucherSub === 'boards' ? 'on' : ''}">Sponsor boards (${liveBoards.length} live / ${boards.length})</button>
+    </div>`;
+
+    if (voucherSub === 'codes') {
+      const vState = (v) => {
+        if (v.revoked) return '<span class="pill red">revoked</span>';
+        if (v.uses >= v.max_uses) return '<span class="pill grey">used</span>';
+        if (v.expires_at && new Date(v.expires_at) <= new Date()) return '<span class="pill gold">expired</span>';
+        return '<span class="pill green">active</span>';
+      };
+      const mintedBox = lastMinted.length ? `<div class="card" style="border-color:rgba(245,197,24,.4)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <b>Just created (${lastMinted.length}) — ready to hand out</b>
+          <div class="act">
+            <button class="primary" data-a="copy-batch">Copy all links</button>
+            <button data-a="clear-batch">Dismiss</button>
+          </div>
+        </div>
+        <div class="small" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.8">
+          ${lastMinted.map((c) => `<div><b>${esc(c)}</b> · <span class="muted">${esc(sponsorLink(c))}</span></div>`).join('')}
+        </div>
+      </div>` : '';
+
+      main.innerHTML = sub + `<div class="card">
+        <p class="muted" style="margin-top:0">Mint limited free 7-day sponsor board codes for <a href="../sponsor/" target="_blank" rel="noopener">spinoghostracing.com/sponsor</a>. Boards go live automatically after text screening.</p>
+        <form id="mint-vouchers">
+          <label class="small muted">Codes <input name="count" type="number" min="1" max="50" value="1" style="width:68px"></label>
+          <label class="small muted">Uses each <input name="max_uses" type="number" min="1" max="100" value="1" style="width:74px"></label>
+          <label class="small muted">Max size <select name="max_size"><option value="4" selected>1× or 4×</option><option value="1">Small 1× only</option></select></label>
+          <label class="small muted">Code expires (days) <input name="expires_days" type="number" min="1" max="365" placeholder="never" style="width:84px"></label>
+          <input name="custom_code" placeholder="Custom code (optional, 1 code)" maxlength="24" style="width:210px">
+          <input name="note" placeholder="Note (who / campaign)" maxlength="120" style="width:210px">
+          <button class="primary">Mint 7-day code(s)</button>
+        </form>
+      </div>` + mintedBox + `<div class="card">
+        ${table(['Code', 'Uses', 'Limit', 'State', 'Note', 'Redeemed boards', ''], codes.map((v) => {
+          const bList = Array.isArray(v.boards) ? v.boards : [];
+          const bHtml = bList.length
+            ? bList.map((b) => `<div class="small"><b>${esc(b.content)}</b> on ${esc(b.track_name)} <span class="muted">(${esc(b.kind)} ${b.size}× · ${esc(b.status)})</span></div>`).join('')
+            : '<span class="muted">—</span>';
+          const usable = !v.revoked && v.uses < v.max_uses && (!v.expires_at || new Date(v.expires_at) > new Date());
+          return `<tr>
+            <td><b style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(v.code)}</b><br><span class="muted small">${when(v.created_at)}${v.expires_at ? ` · code exp ${when(v.expires_at)}` : ''}</span></td>
+            <td class="num">${v.uses} / ${v.max_uses}</td>
+            <td class="small">${v.days}d · up to ${v.max_size}×</td>
+            <td>${vState(v)}</td>
+            <td class="small">${esc(v.note || '—')}${v.created_by_name ? `<br><span class="muted">by ${esc(v.created_by_name)}</span>` : ''}</td>
+            <td>${bHtml}</td>
+            <td class="act">
+              ${usable ? `<button data-a="copy-link" data-c="${esc(v.code)}">Copy link</button>` : ''}
+              ${v.revoked
+                ? `<button data-a="restore-v" data-c="${esc(v.code)}">Restore</button>`
+                : v.uses < v.max_uses ? `<button class="danger" data-a="revoke-v" data-c="${esc(v.code)}">Revoke</button>` : ''}
+            </td>
+          </tr>`;
+        }), 'No voucher codes minted yet.', 'vouchers:codes')}
+      </div>`;
+
+      $('#mint-vouchers').onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const count = Number(f.count.value) || 1;
+        const max_uses = Number(f.max_uses.value) || 1;
+        const max_size = Number(f.max_size.value) === 1 ? 1 : 4;
+        const expVal = f.expires_days.value.trim();
+        const expires_days = expVal ? Number(expVal) : null;
+        const custom_code = f.custom_code.value.trim();
+        const note = f.note.value.trim();
+        try {
+          const created = await rpc('create_sponsor_vouchers', {
+            p_count: count, p_max_uses: max_uses, p_max_size: max_size,
+            p_note: note, p_custom_code: custom_code, p_expires_days: expires_days,
+          });
+          lastMinted = (created || []).map((r) => r.code);
+          toast(`Minted ${lastMinted.length} voucher code${lastMinted.length === 1 ? '' : 's'}`);
+          vouchers();
+        } catch (_) {}
+      };
+    } else {
+      const bState = (b) => {
+        if (b.status === 'rejected') return '<span class="pill red">removed</span>';
+        if (b.status !== 'approved') return `<span class="pill gold">${esc(b.status)}</span>`;
+        return new Date(b.expires_at) > new Date() ? '<span class="pill green">live</span>' : '<span class="pill grey">expired</span>';
+      };
+      main.innerHTML = sub + `<div class="card">
+        <p class="muted" style="margin-top:0">All sponsor boards (web vouchers and in-game purchases), live boards first. Removing a board takes it down immediately on players' next track load.</p>
+        ${table(['Board', 'Track', 'Source', 'State', 'Expires', ''], boards.map((b) => {
+          const live = b.status === 'approved' && new Date(b.expires_at) > new Date();
+          return `<tr>
+            <td><b>${esc(b.content)}</b><br><span class="muted small">${esc(b.kind)} ${b.size}×${b.sponsor ? ` · by ${esc(b.sponsor)}` : ''}</span></td>
+            <td><b>${esc(b.track_name)}</b><br><span class="muted small">${esc(b.track_key)}</span></td>
+            <td class="small">${b.voucher_code ? `<span class="pill gold">${esc(b.voucher_code)}</span>` : esc(b.username || 'in-app')}</td>
+            <td>${bState(b)}</td>
+            <td class="muted small">${when(b.expires_at)}</td>
+            <td class="act">${live ? `<button class="danger" data-a="rm-board" data-id="${esc(b.id)}">Remove</button>` : ''}</td>
+          </tr>`;
+        }), 'No sponsor boards yet.', 'vouchers:boards')}
+      </div>`;
+    }
+
+    main.onclick = (e) => {
+      const s = e.target.closest('button[data-vsub]');
+      if (s) { voucherSub = s.dataset.vsub; return vouchers(); }
+      const b = e.target.closest('button[data-a]'); if (!b) return;
+      if (b.dataset.a === 'copy-link') copyText(sponsorLink(b.dataset.c), 'Sponsor link copied');
+      else if (b.dataset.a === 'copy-batch') copyText(lastMinted.map((c) => `${c}  ${sponsorLink(c)}`).join('\n'), `Copied ${lastMinted.length} link(s)`);
+      else if (b.dataset.a === 'clear-batch') { lastMinted = []; vouchers(); }
+      else if (b.dataset.a === 'revoke-v') act('revoke_sponsor_voucher', { p_code: b.dataset.c, p_revoked: true }, 'Voucher revoked');
+      else if (b.dataset.a === 'restore-v') act('revoke_sponsor_voucher', { p_code: b.dataset.c, p_revoked: false }, 'Voucher restored');
+      else if (b.dataset.a === 'rm-board') {
+        const why = reason();
+        if (why !== null) act('remove_board', { p_id: b.dataset.id, p_reason: why }, 'Board removed');
       }
     };
   }

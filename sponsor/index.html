@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sponsor a Track – Spino Ghost Racing</title>
+<meta name="description" content="Put your name trackside in Spino Ghost Racing. Redeem a free 7-day sponsor board code and preview exactly where it lands on any track or championship stage.">
+<meta name="theme-color" content="#0f1015">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-display:swap;src:url(../fonts/BarlowCondensed-BlackItalic.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed Black";font-weight:900;font-style:normal;font-display:swap;src:url(../fonts/BarlowCondensed-Black.ttf) format("truetype")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(../fonts/Barlow-Regular.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(../fonts/Barlow-SemiBold.woff2) format("woff2")}
+
+:root{
+  --bg:#0f1015; --panel:#171820; --panel-2:#20212b; --ink:#f3f4f6; --soft:#d3d6dc; --dim:#9ea3ad;
+  --edge:rgba(255,255,255,.09); --red:#e8342f; --gold:#f5c518; --green:#22c55e;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --board:"Barlow Condensed Black","Barlow Condensed",Impact,sans-serif;
+  --body:"Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 15px/1.5 var(--body);overflow-x:hidden;background:
+  radial-gradient(860px 460px at 80% 30px,rgba(232,52,47,.18),transparent 62%) no-repeat,
+  radial-gradient(640px 440px at 10% 720px,rgba(245,197,24,.07),transparent 60%) no-repeat,var(--bg)}
+a{color:inherit}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 16px}
+@media(min-width:700px){.wrap{padding:0 28px}}
+h1,h2,h3{font-family:var(--display);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.01em;margin:0}
+.red{color:var(--red)}
+.gold{color:var(--gold)}
+
+/* HEADER */
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;border-bottom:1px solid var(--edge)}
+.brandmark{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brandmark img{width:46px;height:auto;flex:none}
+.brandmark span{font:900 italic 21px/1 var(--display);text-transform:uppercase;white-space:nowrap}
+.backlink{font:600 13px/1 var(--body);color:var(--soft);text-decoration:none;padding:9px 13px;border-radius:10px;background:var(--panel);border:1px solid var(--edge)}
+.backlink:hover{border-color:rgba(255,255,255,.22)}
+
+/* INTRO */
+.intro{padding:22px 0 18px}
+.stroke{width:46px;height:5px;border-radius:3px;background:var(--gold);margin:0 0 10px}
+.intro h1{font-size:clamp(30px,5.2vw,48px);line-height:.94;margin-bottom:8px}
+.intro p{margin:0;color:var(--soft);max-width:56em}
+
+/* LAYOUT */
+.grid{display:grid;gap:18px;padding-bottom:56px;align-items:start}
+@media(min-width:960px){
+  .grid{grid-template-columns:430px 1fr;gap:22px}
+  .preview-col{position:sticky;top:16px}
+}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:18px}
+.panel + .panel{margin-top:14px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sec-head h2{font-size:22px;line-height:1}
+.label{display:block;font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 7px}
+.label:first-child{margin-top:0}
+
+/* PILLS & BUTTONS */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font:600 11px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.pill.gold{background:rgba(245,197,24,.18);color:#fde68a}
+.pill.green{background:rgba(34,197,94,.18);color:#86efac}
+.pill.red{background:rgba(232,52,47,.2);color:#fca5a5}
+.pill.grey{background:rgba(255,255,255,.08);color:var(--soft)}
+
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{appearance:none;border:1px solid var(--edge);background:var(--panel-2);color:var(--soft);border-radius:10px;padding:10px 10px;font:600 13px/1.1 var(--body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .12s,border-color .12s,color .12s}
+.seg button:hover:not(:disabled){border-color:rgba(255,255,255,.25);color:#fff}
+.seg button.on{background:var(--red);border-color:var(--red);color:#fff}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.swatch{width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.35);display:inline-block;flex:none}
+
+input[type="text"],input[type="search"]{width:100%;background:#0c0d12;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;font:600 15px/1.2 var(--body);outline:none}
+input[type="text"]:focus,input[type="search"]:focus{border-color:var(--gold)}
+input.board-text{font-family:var(--board);font-size:20px;letter-spacing:.03em;text-transform:uppercase}
+.row{display:flex;gap:8px;align-items:center}
+.row > input{flex:1;min-width:0}
+.btn-sm{appearance:none;border:1px solid rgba(255,255,255,.18);background:var(--panel-2);color:#fff;border-radius:10px;padding:11px 14px;font:600 13px/1.2 var(--body);cursor:pointer;white-space:nowrap}
+.btn-sm:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.btn-sm:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{width:100%;appearance:none;border:0;background:var(--red);color:#fff;border-radius:12px;padding:15px 18px;font:900 italic 22px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;margin-top:14px;transition:filter .12s,opacity .12s}
+.btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn-primary:disabled{opacity:.42;cursor:not-allowed}
+.hint{font-size:12px;color:var(--dim);margin:6px 0 0}
+.status-line{margin-top:10px;font-size:13px;font-weight:600;min-height:20px}
+.status-line.ok{color:#86efac}
+.status-line.err{color:#fca5a5}
+.status-line.warn{color:#fde68a}
+
+/* TRACK / CUP PICKER LIST */
+.list{max-height:250px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.item{appearance:none;width:100%;text-align:left;background:#111219;border:1px solid var(--edge);border-radius:11px;padding:10px 12px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .12s,background .12s}
+.item:hover{border-color:rgba(255,255,255,.24);background:#151721}
+.item.on{border-color:var(--gold);background:rgba(245,197,24,.09)}
+.item-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.item-name{font:600 14px/1.2 var(--body);color:#fff}
+.item-meta{font-size:12px;color:var(--dim);display:flex;gap:10px;flex-wrap:wrap}
+.stages-box{margin-top:10px;padding:10px;border-radius:12px;background:#111219;border:1px solid var(--edge)}
+.stages-box .label{margin-top:0}
+.stage-list{display:flex;flex-direction:column;gap:6px}
+.stage-btn{appearance:none;width:100%;text-align:left;background:var(--panel);border:1px solid var(--edge);border-radius:9px;padding:8px 10px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.2 var(--body)}
+.stage-btn:hover:not(:disabled){border-color:rgba(255,255,255,.25)}
+.stage-btn.on{border-color:var(--gold);background:rgba(245,197,24,.11)}
+.stage-btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* PREVIEW CANVASES */
+.preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.preview-title{font-family:var(--display);font-weight:900;font-style:italic;font-size:28px;line-height:.95;text-transform:uppercase}
+.preview-sub{font-size:13px;color:var(--dim);margin-top:3px}
+.canvases{display:grid;gap:12px}
+@media(min-width:680px){.canvases{grid-template-columns:1.25fr .95fr}}
+.canvas-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#101218}
+.canvas-card canvas{display:block;width:100%;height:320px}
+@media(max-width:679px){.canvas-card canvas{height:240px}}
+.canvas-tag{position:absolute;left:10px;top:10px;background:rgba(15,16,21,.84);border:1px solid var(--edge);border-radius:999px;padding:4px 10px;font:600 11px/1.1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);pointer-events:none}
+.canvas-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:rgba(15,16,21,.76);font:600 14px/1.4 var(--body);color:var(--soft)}
+.spot-bar{margin-top:12px;padding:11px 14px;border-radius:12px;background:#111219;border:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.spot-bar b{color:#fff}
+.existing-list{margin-top:12px;font-size:12px;color:var(--dim)}
+.existing-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.existing-chip{padding:4px 9px;border-radius:8px;background:#111219;border:1px solid var(--edge);color:var(--soft);font:600 12px/1.2 var(--body)}
+
+/* SUCCESS CARD */
+.success-card{background:linear-gradient(155deg,rgba(34,197,94,.16),rgba(23,24,32,.96) 55%);border:1px solid rgba(34,197,94,.42);border-radius:16px;padding:18px;margin-top:14px}
+.success-card h3{font-size:26px;color:#86efac;margin-bottom:6px}
+.success-card p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.open-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:11px;background:var(--red);color:#fff;text-decoration:none;font:900 italic 19px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-right:8px}
+.open-btn:hover{filter:brightness(1.08)}
+.store-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.store-row img{height:38px;width:auto;display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top-in">
+    <a class="brandmark" href="../">
+      <img src="../assets/spino.svg" width="1507" height="1015" alt="">
+      <span>Spino Ghost <span class="red">Racing</span></span>
+    </a>
+    <a class="backlink" href="../">← Back to game</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="stroke"></div>
+    <h1>Sponsor a <span class="red">Track</span></h1>
+    <p>Redeem a free 7-day sponsor code to put your name on the tarmac or trackside — auto-live for every player in-game, with an exact live preview of where your board stands.</p>
+  </section>
+
+  <div class="grid">
+    <!-- LEFT: FORM CONTROLS -->
+    <div class="controls-col">
+      <!-- VOUCHER CODE -->
+      <div class="panel">
+        <div class="sec-head">
+          <h2>1. Voucher Code</h2>
+          <span class="pill gold">7 Days · Free</span>
+        </div>
+        <div class="row">
+          <input type="text" id="code-input" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="32">
+          <button type="button" class="btn-sm" id="code-check-btn">Check</button>
+        </div>
+        <div class="status-line" id="code-status"></div>
+        <p class="hint">You can browse tracks and preview placement before entering a code.</p>
+      </div>
+
+      <!-- TRACK / CHAMPIONSHIP PICKER -->
+      <div class="panel">
+        <div class="sec-head">
+          <h2>2. Track or Stage</h2>
+          <span class="pill grey" id="catalog-count">Loading…</span>
+        </div>
+        <div class="seg" id="mode-seg">
+          <button type="button" data-mode="tracks" class="on">Tracks</button>
+          <button type="button" data-mode="cups">Championships</button>
+        </div>
+        <div style="margin-top:10px">
+          <input type="search" id="search-input" placeholder="Search tracks…">
+        </div>
+        <div class="list" id="picker-list">
+          <div class="hint" style="padding:12px 4px">Loading tracks…</div>
+        </div>
+        <div class="stages-box" id="stages-box" hidden>
+          <div class="label" id="stages-label">Select a stage</div>
+          <div class="stage-list" id="stage-list"></div>
+          <p class="hint">A championship stage's board stands on that stage's track for 7 days, visible to everyone racing the stage and the track.</p>
+        </div>
+      </div>
+
+      <!-- BOARD DESIGN -->
+      <div class="panel">
+        <div class="sec-head">
+          <h2>3. Your Board</h2>
+          <span class="pill grey" id="room-pill">—</span>
+        </div>
+
+        <span class="label">Placement</span>
+        <div class="seg" id="kind-seg">
+          <button type="button" data-kind="road" class="on">Road Band</button>
+          <button type="button" data-kind="billboard">Billboard</button>
+        </div>
+
+        <span class="label">Size</span>
+        <div class="seg" id="size-seg">
+          <button type="button" data-size="1" class="on">Small 1×</button>
+          <button type="button" data-size="4">Big 4×</button>
+        </div>
+
+        <span class="label">Colours</span>
+        <div class="seg" id="scheme-seg">
+          <button type="button" data-scheme="0" class="on"><span class="swatch" style="background:#b81f24"></span>Red</button>
+          <button type="button" data-scheme="1"><span class="swatch" style="background:#fac729"></span>Night</button>
+          <button type="button" data-scheme="2"><span class="swatch" style="background:#1a57b8"></span>Ocean</button>
+        </div>
+
+        <label class="label" for="board-text">Board text <span style="float:right;color:var(--soft)" id="text-count">0 / 24</span></label>
+        <input type="text" id="board-text" class="board-text" maxlength="24" value="YOUR NAME HERE" placeholder="YOUR NAME HERE" autocomplete="off">
+        <p class="hint">Letters, digits, spaces, and <code>&amp; . - ' ! ?</code> only. Text is screened automatically before going live.</p>
+
+        <label class="label" for="sponsor-name">Sponsor credit (optional)</label>
+        <input type="text" id="sponsor-name" maxlength="32" placeholder="Shown on long-press in-game (defaults to board text)">
+
+        <div class="status-line" id="submit-status"></div>
+        <button type="button" class="btn-primary" id="submit-btn" disabled>Place Board Live (7 Days)</button>
+
+        <div class="success-card" id="success-card" hidden>
+          <h3>Your board is live!</h3>
+          <p id="success-copy"></p>
+          <div>
+            <a class="open-btn" id="open-game-link" href="../">Open in the game</a>
+          </div>
+          <div class="store-row">
+            <a href="https://apps.apple.com/app/spino-ghost-racing/id6753791318"><img src="../assets/app-store-badge.svg" alt="Download on the App Store"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.indest.spinoghostracing"><img src="../assets/google-play-badge.png" alt="Get it on Google Play"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: LIVE PLACEMENT PREVIEW -->
+    <div class="preview-col">
+      <div class="panel">
+        <div class="preview-head">
+          <div>
+            <div class="preview-title" id="preview-title">Select a track</div>
+            <div class="preview-sub" id="preview-sub">Live geometry from the game server</div>
+          </div>
+          <span class="pill gold" id="preview-badge" hidden>Live Preview</span>
+        </div>
+
+        <div class="canvases">
+          <div class="canvas-card">
+            <canvas id="cv-zoom"></canvas>
+            <span class="canvas-tag">Close-up · exact game spot</span>
+            <div class="canvas-msg" id="zoom-msg">Pick a track to load its geometry…</div>
+          </div>
+          <div class="canvas-card">
+            <canvas id="cv-full"></canvas>
+            <span class="canvas-tag">Full circuit · beacon = your board</span>
+            <div class="canvas-msg" id="full-msg" hidden></div>
+          </div>
+        </div>
+
+        <div class="spot-bar" id="spot-bar">
+          <span id="spot-desc">Waiting for track…</span>
+          <span class="pill grey" id="spot-lap-pct"></span>
+        </div>
+
+        <p class="hint">Placed with the exact deterministic slot algorithm used by the game. Switch Road/Billboard, Size, or wording to preview different straights.</p>
+
+        <div class="existing-list" id="existing-box" hidden>
+          <div>Currently live on this track:</div>
+          <div class="existing-chips" id="existing-chips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../mod/config.js"></script>
+<script type="module">
+import {
+  cleanTyping, cleanText, parseLevel, layoutBoards, renderTrackCanvas,
+  lapOfOutline, capacityOf
+} from "./boards.js";
+
+const $ = (s) => document.querySelector(s);
+const cfg = window.SGR_PROJECT || {};
+const SB_URL = String(cfg.url || "").replace(/\/$/, "");
+const SB_KEY = String(cfg.key || "");
+const PER_METRE = 9.3;
+
+const state = {
+  mode: "tracks",          // "tracks" | "cups"
+  tracks: [],              // [{key, name, author, laps, outline, finishers, daily}]
+  cups: [],                // [{id, name, author_name, stages, start_ms, play_ms, break_ms, entrants}]
+  trackMetaCache: new Map(), // key -> {key, name, level_path, outline, laps}
+  levelCache: new Map(),     // key -> parsedTrack
+  selectedCup: null,
+  selectedStageIdx: 0,
+  selectedTrackKey: "",
+  selectedTrackName: "",
+  selectedTrackObj: null,    // parsed level
+  existingPlots: [],         // current approved ad_plots for selectedTrackKey
+  layout: null,
+  kind: "road",
+  size: 1,
+  scheme: 0,
+  voucher: null,             // {code, max_size, days, uses_left, expires_at}
+  placedOrderId: "",         // highlights the just-placed live board until edited
+  submitting: false,
+};
+
+// ------------------------------------------------------------------ Supabase REST helpers
+
+async function rpc(fn, body = {}) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(`${fn}: HTTP ${r.status}`);
+  return await r.json();
+}
+
+async function restGet(path) {
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, {
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
+  });
+  if (!r.ok) throw new Error(`REST ${r.status}`);
+  return await r.json();
+}
+
+async function callWebSponsor(payload) {
+  const r = await fetch(`${SB_URL}/functions/v1/web_sponsor`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: SB_KEY },
+    body: JSON.stringify(payload),
+  });
+  let data = {};
+  try { data = await r.json(); } catch {}
+  return { status: r.status, data };
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function kmLabel(outline) {
+  const lap = lapOfOutline(outline);
+  return lap > 0 ? `${(lap / PER_METRE / 1000).toFixed(1)} km` : "";
+}
+
+function stageStatus(cup, idx) {
+  const start = Number(cup.start_ms) || 0;
+  const play = Number(cup.play_ms) || 0;
+  const brk = Number(cup.break_ms) || 0;
+  const open = start + idx * (play + brk);
+  const close = open + play;
+  const now = Date.now();
+  if (now < open) return { label: "Upcoming", cls: "gold" };
+  if (now <= close) return { label: "Live now", cls: "green" };
+  return { label: "Closed", cls: "grey" };
+}
+
+function cupStatus(cup) {
+  const n = Array.isArray(cup.stages) ? cup.stages.length : 0;
+  const start = Number(cup.start_ms) || 0;
+  const play = Number(cup.play_ms) || 0;
+  const brk = Number(cup.break_ms) || 0;
+  const end = start + n * play + Math.max(0, n - 1) * brk;
+  const now = Date.now();
+  if (now < start) return { label: "Upcoming", cls: "gold" };
+  if (now <= end) return { label: "Live", cls: "green" };
+  return { label: "Ended", cls: "grey" };
+}
+
+// ------------------------------------------------------------------ Voucher verification
+
+async function checkVoucher(silent = false) {
+  const code = $("#code-input").value.trim().toUpperCase();
+  const statusEl = $("#code-status");
+  if (!code) {
+    state.voucher = null;
+    if (!silent) {
+      statusEl.className = "status-line";
+      statusEl.textContent = "";
+    }
+    syncSizeAvailability();
+    updateSubmitButton();
+    return;
+  }
+  $("#code-check-btn").disabled = true;
+  statusEl.className = "status-line warn";
+  statusEl.textContent = "Checking code…";
+  try {
+    const { data } = await callWebSponsor({ action: "check", code });
+    if (data.ok) {
+      state.voucher = data;
+      $("#code-input").value = data.code;
+      const szNote = data.max_size >= 4 ? "Small 1× or Big 4×" : "Small 1× only";
+      const usesNote = `${data.uses_left} use${data.uses_left === 1 ? "" : "s"} left`;
+      statusEl.className = "status-line ok";
+      statusEl.textContent = `Valid code · ${data.days} days · ${szNote} · ${usesNote}`;
+    } else {
+      state.voucher = null;
+      statusEl.className = "status-line err";
+      statusEl.textContent = data.reason || "Invalid code";
+    }
+  } catch (e) {
+    state.voucher = null;
+    statusEl.className = "status-line err";
+    statusEl.textContent = "Could not reach the server — try again.";
+  } finally {
+    $("#code-check-btn").disabled = false;
+    syncSizeAvailability();
+    updateSubmitButton();
+  }
+}
+
+function syncSizeAvailability() {
+  const bigBtn = $("#size-seg button[data-size='4']");
+  const limitedTo1x = state.voucher && Number(state.voucher.max_size) < 4;
+  bigBtn.disabled = Boolean(limitedTo1x);
+  if (limitedTo1x && state.size === 4) {
+    state.size = 1;
+    for (const b of $("#size-seg").querySelectorAll("button")) {
+      b.classList.toggle("on", Number(b.dataset.size) === 1);
+    }
+    recomputePreview();
+  }
+}
+
+// ------------------------------------------------------------------ Catalog loading
+
+async function loadCatalog() {
+  try {
+    const [dailyRows, feedRows, cupRows] = await Promise.all([
+      rpc("daily", {}).catch(() => []),
+      rpc("feed", { p_limit: 200, p_offset: 0, p_sort: "new" }),
+      rpc("cups", { p_limit: 100 }).catch(() => []),
+    ]);
+    const daily = Array.isArray(dailyRows) && dailyRows[0] ? dailyRows[0] : null;
+    const seen = new Set();
+    const tracks = [];
+    if (daily && daily.key) {
+      seen.add(daily.key);
+      tracks.push({ ...daily, daily: true });
+    }
+    for (const t of Array.isArray(feedRows) ? feedRows : []) {
+      if (!t.key || seen.has(t.key)) continue;
+      seen.add(t.key);
+      tracks.push({ ...t, daily: false });
+    }
+    state.tracks = tracks;
+    state.cups = (Array.isArray(cupRows) ? cupRows : []).filter((c) => Array.isArray(c.stages) && c.stages.length > 0);
+    renderPickerList();
+
+    // Handle optional deep-link query params (?cup=..., ?track=..., ?code=...)
+    const params = new URLSearchParams(location.search);
+    const paramCode = params.get("code");
+    if (paramCode) {
+      $("#code-input").value = paramCode.trim().toUpperCase();
+      checkVoucher();
+    }
+    const paramCup = params.get("cup");
+    const paramTrack = params.get("track");
+    if (paramCup) {
+      const cup = state.cups.find((c) => c.id === paramCup || c.id.startsWith(paramCup));
+      if (cup) {
+        setMode("cups");
+        await selectCup(cup);
+        return;
+      }
+    }
+    if (paramTrack) {
+      const tr = state.tracks.find((t) => t.key === paramTrack || t.key === `pub:${paramTrack}` || t.key.startsWith(`pub:${paramTrack}`));
+      if (tr) {
+        await selectTrack(tr.key, tr.name, tr.outline);
+        return;
+      }
+    }
+    if (state.tracks.length) {
+      await selectTrack(state.tracks[0].key, state.tracks[0].name, state.tracks[0].outline);
+    }
+  } catch (e) {
+    $("#picker-list").innerHTML = `<div class="hint" style="color:#fca5a5">Could not load tracks: ${esc(e.message)}</div>`;
+  }
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  for (const b of $("#mode-seg").querySelectorAll("button")) {
+    b.classList.toggle("on", b.dataset.mode === mode);
+  }
+  $("#search-input").value = "";
+  $("#search-input").placeholder = mode === "tracks" ? "Search tracks…" : "Search championships…";
+  $("#stages-box").hidden = mode !== "cups" || !state.selectedCup;
+  renderPickerList();
+}
+
+function renderPickerList() {
+  const q = $("#search-input").value.trim().toLowerCase();
+  const listEl = $("#picker-list");
+  if (state.mode === "tracks") {
+    const rows = state.tracks.filter((t) =>
+      !q || String(t.name || "").toLowerCase().includes(q) || String(t.author || "").toLowerCase().includes(q)
+    );
+    $("#catalog-count").textContent = `${rows.length} track${rows.length === 1 ? "" : "s"}`;
+    if (!rows.length) {
+      listEl.innerHTML = `<div class="hint" style="padding:10px 4px">No matching tracks.</div>`;
+      return;
+    }
+    listEl.innerHTML = rows.map((t) => {
+      const km = kmLabel(t.outline);
+      const on = state.selectedTrackKey === t.key && !state.selectedCup;
+      return `<button type="button" class="item ${on ? "on" : ""}" data-track="${esc(t.key)}">
+        <div class="item-top">
+          ${t.daily ? `<span class="pill gold">Today</span>` : ""}
+          <span class="item-name">${esc(t.name)}</span>
+        </div>
+        <div class="item-meta">
+          <span>by ${esc(t.author || "Unknown")}</span>
+          ${km ? `<span>${km}</span>` : ""}
+          <span>${Number(t.finishers) || 0} racers</span>
+        </div>
+      </button>`;
+    }).join("");
+  } else {
+    const rows = state.cups.filter((c) =>
+      !q || String(c.name || "").toLowerCase().includes(q) || String(c.author_name || "").toLowerCase().includes(q)
+    );
+    $("#catalog-count").textContent = `${rows.length} cup${rows.length === 1 ? "" : "s"}`;
+    if (!rows.length) {
+      listEl.innerHTML = `<div class="hint" style="padding:10px 4px">No live or upcoming championships.</div>`;
+      return;
+    }
+    listEl.innerHTML = rows.map((c) => {
+      const st = cupStatus(c);
+      const on = state.selectedCup && state.selectedCup.id === c.id;
+      return `<button type="button" class="item ${on ? "on" : ""}" data-cup="${esc(c.id)}">
+        <div class="item-top">
+          <span class="pill ${st.cls}">${st.label}</span>
+          <span class="item-name">${esc(c.name)}</span>
+        </div>
+        <div class="item-meta">
+          <span>by ${esc(c.author_name || "Unknown")}</span>
+          <span>${c.stages.length} stage${c.stages.length === 1 ? "" : "s"}</span>
+          <span>${Number(c.entrants) || 0} entrants</span>
+        </div>
+      </button>`;
+    }).join("");
+  }
+}
+
+async function selectCup(cup) {
+  state.selectedCup = cup;
+  renderPickerList();
+  $("#stages-box").hidden = false;
+  $("#stages-label").textContent = `${cup.name} · pick a stage`;
+  $("#stage-list").innerHTML = `<div class="hint">Checking stages…</div>`;
+
+  // Fetch track rows for all stages so we know which ones are pinned in Storage.
+  const keys = cup.stages.map((s) => s.key).filter(Boolean);
+  const missing = keys.filter((k) => !state.trackMetaCache.has(k));
+  if (missing.length) {
+    try {
+      const inList = missing.map((k) => `"${encodeURIComponent(k.replace(/"/g, ""))}"`).join(",");
+      const rows = await restGet(`tracks?key=in.(${inList})&select=key,name,level_path,outline,laps`);
+      for (const r of rows) state.trackMetaCache.set(r.key, r);
+    } catch {}
+  }
+
+  // Pick the live stage if one is open, else the first pinned stage.
+  let bestIdx = 0;
+  for (let i = 0; i < cup.stages.length; i++) {
+    const st = stageStatus(cup, i);
+    const k = cup.stages[i].key;
+    if (st.label === "Live now" && (k.startsWith("pub:") || state.trackMetaCache.has(k))) {
+      bestIdx = i;
+      break;
+    }
+  }
+  state.selectedStageIdx = bestIdx;
+  renderStageButtons(cup);
+  const chosen = cup.stages[bestIdx];
+  if (chosen) {
+    const meta = state.trackMetaCache.get(chosen.key);
+    await selectTrack(chosen.key, chosen.name || meta?.name || chosen.key, meta?.outline, true);
+  }
+}
+
+function renderStageButtons(cup) {
+  $("#stage-list").innerHTML = cup.stages.map((st, i) => {
+    const status = stageStatus(cup, i);
+    const meta = state.trackMetaCache.get(st.key);
+    const available = st.key.startsWith("pub:") || Boolean(meta);
+    const on = i === state.selectedStageIdx;
+    return `<button type="button" class="stage-btn ${on ? "on" : ""}" data-stage-idx="${i}" ${available ? "" : "disabled"}>
+      <span><b>Stage ${i + 1}.</b> ${esc(st.name || st.key)}${available ? "" : " (not yet raced in-game)"}</span>
+      <span class="pill ${status.cls}">${status.label}</span>
+    </button>`;
+  }).join("");
+}
+
+// ------------------------------------------------------------------ Track geometry & live boards
+
+async function fetchLevelPath(trackKey) {
+  const cached = state.trackMetaCache.get(trackKey);
+  if (cached?.level_path) return cached.level_path;
+  if (trackKey.startsWith("pub:")) return `pub/${trackKey.slice(4)}.json`;
+  try {
+    const rows = await restGet(`tracks?key=eq.${encodeURIComponent(trackKey)}&select=key,name,level_path,outline,laps`);
+    if (rows[0]) {
+      state.trackMetaCache.set(trackKey, rows[0]);
+      return rows[0].level_path;
+    }
+  } catch {}
+  return "";
+}
+
+async function fetchActivePlots(trackKey) {
+  const nowIso = new Date().toISOString();
+  const rows = await restGet(
+    `ad_plots?track_key=eq.${encodeURIComponent(trackKey)}&status=eq.approved&expires_at=gt.${encodeURIComponent(nowIso)}&select=plot,content,expires_at,order_id&order=created_at.asc&limit=64`
+  );
+  return (Array.isArray(rows) ? rows : []).map((row) => {
+    const p = row.plot && typeof row.plot === "object" ? { ...row.plot } : {};
+    p.text = String(row.content || p.text || "");
+    p.transaction = String(row.order_id || "");
+    if (row.expires_at) p.expires_at = Math.floor(Date.parse(row.expires_at) / 1000);
+    return p;
+  });
+}
+
+async function selectTrack(trackKey, trackName, _outline, fromCup = false) {
+  if (!fromCup) {
+    state.selectedCup = null;
+    $("#stages-box").hidden = true;
+  }
+  state.selectedTrackKey = trackKey;
+  state.selectedTrackName = trackName || trackKey;
+  state.selectedTrackObj = null;
+  state.layout = null;
+  state.placedOrderId = "";
+  $("#success-card").hidden = true;
+  renderPickerList();
+
+  const subPrefix = state.selectedCup
+    ? `${state.selectedCup.name} · Stage ${state.selectedStageIdx + 1}`
+    : "Community track";
+  $("#preview-title").textContent = state.selectedTrackName;
+  $("#preview-sub").textContent = `${subPrefix} · loading geometry…`;
+  $("#zoom-msg").textContent = "Loading track geometry & live boards…";
+  $("#zoom-msg").hidden = false;
+  $("#full-msg").hidden = true;
+  $("#preview-badge").hidden = true;
+  updateSubmitButton();
+
+  const reqKey = trackKey;
+  try {
+    const [levelObj, plots] = await Promise.all([
+      (async () => {
+        if (state.levelCache.has(trackKey)) return state.levelCache.get(trackKey);
+        const lp = await fetchLevelPath(trackKey);
+        if (!lp) throw new Error("This generated stage hasn't been raced in-game yet.");
+        const r = await fetch(`${SB_URL}/storage/v1/object/public/tracks/${lp}`);
+        if (!r.ok) throw new Error(`Track file not found (HTTP ${r.status}).`);
+        const raw = await r.json();
+        const parsed = parseLevel(raw);
+        state.levelCache.set(trackKey, parsed);
+        return parsed;
+      })(),
+      fetchActivePlots(trackKey).catch(() => []),
+    ]);
+
+    if (state.selectedTrackKey !== reqKey) return;
+    state.selectedTrackObj = levelObj;
+    state.existingPlots = plots;
+    const km = (levelObj.lap / PER_METRE / 1000).toFixed(1);
+    $("#preview-sub").textContent = `${subPrefix} · ${km} km · ${plots.length} live board${plots.length === 1 ? "" : "s"}`;
+    $("#preview-badge").hidden = false;
+    renderExistingList();
+    recomputePreview();
+  } catch (e) {
+    if (state.selectedTrackKey !== reqKey) return;
+    $("#zoom-msg").textContent = e.message || "Could not load track.";
+    $("#zoom-msg").hidden = false;
+    $("#spot-desc").textContent = e.message || "Track unavailable.";
+    $("#spot-lap-pct").textContent = "";
+    $("#room-pill").textContent = "Unavailable";
+    $("#room-pill").className = "pill red";
+    updateSubmitButton();
+  }
+}
+
+function renderExistingList() {
+  const box = $("#existing-box");
+  const chips = $("#existing-chips");
+  if (!state.existingPlots.length) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  chips.innerHTML = state.existingPlots.map((p) => {
+    const kind = p.kind === "billboard" ? "Billboard" : "Road";
+    return `<span class="existing-chip">${esc(p.text)} · ${kind} ${Number(p.size) || 1}×</span>`;
+  }).join("");
+}
+
+function currentBoardText() {
+  return cleanText($("#board-text").value);
+}
+
+function recomputePreview() {
+  const track = state.selectedTrackObj;
+  const text = currentBoardText();
+  $("#text-count").textContent = `${text.length} / 24`;
+  if (!track) {
+    updateSubmitButton();
+    return;
+  }
+
+  const candidate = text && !state.placedOrderId
+    ? {
+        text,
+        kind: state.kind,
+        size: state.size,
+        scheme: state.scheme,
+        sponsor: $("#sponsor-name").value.trim() || text,
+      }
+    : null;
+
+  const layout = layoutBoards(track, state.existingPlots, candidate);
+  state.layout = layout;
+
+  const cap = layout.capacity[state.kind] || 0;
+  const taken = layout.taken[state.kind] || 0;
+  const left = layout.left;
+  const what = state.kind === "billboard" ? "BILLBOARD" : "ROAD";
+
+  const roomPill = $("#room-pill");
+  if (left <= 0) {
+    roomPill.textContent = `SOLD OUT (${taken}/${cap})`;
+    roomPill.className = "pill red";
+  } else if (candidate && !layout.fits) {
+    roomPill.textContent = "NO ROOM FOR THIS SIZE";
+    roomPill.className = "pill red";
+  } else {
+    roomPill.textContent = `${left} OF ${cap} ${what} FREE`;
+    roomPill.className = left <= 1 ? "pill red" : "pill gold";
+  }
+
+  const placedBoard = state.placedOrderId ? layout.boards.find((b) => b.transaction === state.placedOrderId) : null;
+  if (placedBoard) {
+    $("#zoom-msg").hidden = true;
+    const pct = Math.round((placedBoard.i / Math.max(1, track.centre.length)) * 100);
+    const kindWord = placedBoard.kind === "billboard" ? `Trackside billboard (${placedBoard.size}×)` : `Painted road band (${placedBoard.size}×)`;
+    $("#spot-desc").innerHTML = `<span style="color:#86efac">LIVE NOW:</span> <b>${esc(placedBoard.text)}</b> · ${kindWord}`;
+    $("#spot-lap-pct").textContent = `${pct}% around the lap`;
+  } else if (!candidate) {
+    $("#zoom-msg").textContent = "Type your board text to preview where it lands.";
+    $("#zoom-msg").hidden = false;
+    $("#spot-desc").textContent = "Enter text for your board.";
+    $("#spot-lap-pct").textContent = "";
+  } else if (!layout.fits) {
+    $("#zoom-msg").textContent = layout.reason || "No room on this track for that choice.";
+    $("#zoom-msg").hidden = false;
+    $("#spot-desc").innerHTML = `<span style="color:#fca5a5">${esc(layout.reason)}</span>`;
+    $("#spot-lap-pct").textContent = "Doesn't fit";
+  } else {
+    $("#zoom-msg").hidden = true;
+    const b = layout.candidateBoard;
+    const pct = Math.round((b.i / Math.max(1, track.centre.length)) * 100);
+    const kindWord = b.kind === "billboard" ? `Trackside billboard (${b.size}×)` : `Painted road band (${b.size}×)`;
+    $("#spot-desc").innerHTML = `<b>${esc(b.text)}</b> · ${kindWord}`;
+    $("#spot-lap-pct").textContent = `${pct}% around the lap`;
+  }
+
+  renderTrackCanvas($("#cv-zoom"), track, layout, "zoom", undefined, state.placedOrderId);
+  renderTrackCanvas($("#cv-full"), track, layout, "full", undefined, state.placedOrderId);
+  updateSubmitButton();
+}
+
+function updateSubmitButton() {
+  const btn = $("#submit-btn");
+  const text = currentBoardText();
+  const ready = Boolean(
+    !state.submitting &&
+    state.voucher &&
+    state.selectedTrackObj &&
+    text.length > 0 &&
+    state.layout?.fits
+  );
+  btn.disabled = !ready;
+  if (state.submitting) {
+    btn.textContent = "Placing board…";
+  } else if (!state.voucher) {
+    btn.textContent = "Enter a voucher code above";
+  } else if (!state.selectedTrackObj) {
+    btn.textContent = "Select a track first";
+  } else if (!text) {
+    btn.textContent = "Type board text";
+  } else if (!state.layout?.fits) {
+    btn.textContent = "No room here — adjust board";
+  } else {
+    btn.textContent = `Place Board Live (${state.voucher.days} Days · Free)`;
+  }
+}
+
+// ------------------------------------------------------------------ Submit redemption
+
+async function submitBoard() {
+  if (state.submitting || !state.voucher || !state.selectedTrackObj || !state.layout?.fits) return;
+  const text = currentBoardText();
+  const sponsor = $("#sponsor-name").value.trim() || text;
+  const statusEl = $("#submit-status");
+  state.submitting = true;
+  statusEl.className = "status-line warn";
+  statusEl.textContent = "Screening text & placing your board…";
+  updateSubmitButton();
+
+  try {
+    const { data } = await callWebSponsor({
+      action: "redeem",
+      code: state.voucher.code,
+      track_key: state.selectedTrackKey,
+      kind: state.kind,
+      size: state.size,
+      scheme: state.scheme,
+      text,
+      sponsor,
+    });
+    if (!data.ok) {
+      statusEl.className = "status-line err";
+      statusEl.textContent = data.reason || "Could not place board.";
+      return;
+    }
+
+    statusEl.className = "status-line ok";
+    statusEl.textContent = "Placed! Live in-game now.";
+    const expDate = data.expires_at ? new Date(data.expires_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "in 7 days";
+    const where = state.selectedCup
+      ? `${state.selectedTrackName} (${state.selectedCup.name} · Stage ${state.selectedStageIdx + 1})`
+      : state.selectedTrackName;
+    $("#success-copy").textContent = `"${text}" is now standing on ${where} until ${expDate}. Everyone racing it drives past your board.`;
+
+    // Deep link straight into the cup or track in the game
+    const openLink = $("#open-game-link");
+    if (state.selectedCup) {
+      openLink.href = `spinoghostracing://c/${state.selectedCup.id}`;
+    } else if (state.selectedTrackKey.startsWith("pub:")) {
+      openLink.href = `spinoghostracing://t/${state.selectedTrackKey.slice(4)}`;
+    } else {
+      openLink.href = "../";
+    }
+    $("#success-card").hidden = false;
+
+    // Refresh voucher state & live plots on this track
+    if (Number(data.uses_left) <= 0) {
+      state.voucher = null;
+      $("#code-status").className = "status-line warn";
+      $("#code-status").textContent = "Code redeemed (0 uses left).";
+    } else {
+      state.voucher = { ...state.voucher, uses_left: data.uses_left };
+      const szNote = state.voucher.max_size >= 4 ? "Small 1× or Big 4×" : "Small 1× only";
+      $("#code-status").className = "status-line ok";
+      $("#code-status").textContent = `Valid code · ${state.voucher.days} days · ${szNote} · ${data.uses_left} use${data.uses_left === 1 ? "" : "s"} left`;
+    }
+
+    state.placedOrderId = String(data.order_id || "");
+    state.existingPlots = await fetchActivePlots(state.selectedTrackKey).catch(() => state.existingPlots);
+    renderExistingList();
+    recomputePreview();
+  } catch (e) {
+    statusEl.className = "status-line err";
+    statusEl.textContent = "Network error — please try again.";
+  } finally {
+    state.submitting = false;
+    updateSubmitButton();
+  }
+}
+
+// ------------------------------------------------------------------ Event wiring
+
+$("#code-check-btn").onclick = () => checkVoucher();
+$("#code-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); checkVoucher(); } });
+$("#mode-seg").onclick = (e) => {
+  const b = e.target.closest("button[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+$("#search-input").oninput = () => renderPickerList();
+
+$("#picker-list").onclick = (e) => {
+  const trBtn = e.target.closest("button[data-track]");
+  if (trBtn) {
+    const t = state.tracks.find((x) => x.key === trBtn.dataset.track);
+    if (t) selectTrack(t.key, t.name, t.outline, false);
+    return;
+  }
+  const cupBtn = e.target.closest("button[data-cup]");
+  if (cupBtn) {
+    const c = state.cups.find((x) => x.id === cupBtn.dataset.cup);
+    if (c) selectCup(c);
+  }
+};
+
+$("#stage-list").onclick = (e) => {
+  const b = e.target.closest("button[data-stage-idx]");
+  if (!b || b.disabled || !state.selectedCup) return;
+  const idx = Number(b.dataset.stageIdx);
+  state.selectedStageIdx = idx;
+  renderStageButtons(state.selectedCup);
+  const st = state.selectedCup.stages[idx];
+  const meta = state.trackMetaCache.get(st.key);
+  selectTrack(st.key, st.name || meta?.name || st.key, meta?.outline, true);
+};
+
+$("#kind-seg").onclick = (e) => {
+  const b = e.target.closest("button[data-kind]");
+  if (!b) return;
+  state.placedOrderId = "";
+  state.kind = b.dataset.kind;
+  for (const x of $("#kind-seg").querySelectorAll("button")) x.classList.toggle("on", x === b);
+  recomputePreview();
+};
+
+$("#size-seg").onclick = (e) => {
+  const b = e.target.closest("button[data-size]");
+  if (!b || b.disabled) return;
+  state.placedOrderId = "";
+  state.size = Number(b.dataset.size);
+  for (const x of $("#size-seg").querySelectorAll("button")) x.classList.toggle("on", x === b);
+  recomputePreview();
+};
+
+$("#scheme-seg").onclick = (e) => {
+  const b = e.target.closest("button[data-scheme]");
+  if (!b) return;
+  state.placedOrderId = "";
+  state.scheme = Number(b.dataset.scheme);
+  for (const x of $("#scheme-seg").querySelectorAll("button")) x.classList.toggle("on", x === b);
+  recomputePreview();
+};
+
+let repriceTimer = 0;
+$("#board-text").addEventListener("input", (e) => {
+  state.placedOrderId = "";
+  const el = e.target;
+  const cleaned = cleanTyping(el.value);
+  if (cleaned !== el.value) {
+    const pos = el.selectionStart || cleaned.length;
+    el.value = cleaned;
+    el.setSelectionRange(Math.min(pos, cleaned.length), Math.min(pos, cleaned.length));
+  }
+  clearTimeout(repriceTimer);
+  repriceTimer = setTimeout(recomputePreview, 80);
+});
+
+$("#submit-btn").onclick = submitBoard;
+
+window.addEventListener("resize", () => {
+  if (state.selectedTrackObj && state.layout) {
+    renderTrackCanvas($("#cv-zoom"), state.selectedTrackObj, state.layout, "zoom", undefined, state.placedOrderId);
+    renderTrackCanvas($("#cv-full"), state.selectedTrackObj, state.layout, "full", undefined, state.placedOrderId);
+  }
+});
+
+// Re-measure & redraw once BarlowCondensed-Black finishes loading so text widths match Godot!
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    if (state.selectedTrackObj) recomputePreview();
+  });
+}
+
+loadCatalog();
+</script>
+</body>
+</html>
