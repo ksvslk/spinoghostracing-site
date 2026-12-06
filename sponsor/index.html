@@ -217,7 +217,7 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
   0%{transform:scale(1);opacity:.75}
   100%{transform:scale(2.8);opacity:0}
 }
-.banner-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.375rem,1.05rem + 1.4vw,1.875rem);line-height:1.05;text-transform:uppercase;color:#fff;letter-spacing:.015em}
+.banner-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.375rem,1.05rem + 1.4vw,1.875rem);line-height:1.05;min-block-size:1.05em;text-transform:uppercase;color:#fff;letter-spacing:.015em}
 .banner-big .num{color:var(--gold)}
 .code-banner.urgent .banner-big .num{color:#ff8580}
 .banner-meta{font:600 .875rem/1.35 var(--body);color:var(--soft);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-block-start:.2rem}
@@ -241,7 +241,7 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
 .track-scarcity{margin-block-end:.75rem;padding:.75rem .9375rem;border-radius:.8125rem;background:#111219;border:1px solid rgba(245,197,24,.36);display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;min-block-size:4.75rem}
 .track-scarcity.low{border-color:rgba(232,52,47,.65);background:rgba(232,52,47,.12)}
 .track-scarcity.full{border-color:rgba(232,52,47,.78);background:rgba(232,52,47,.18)}
-.ts-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.375rem,1.05rem + 1.2vw,1.75rem);line-height:1.05;text-transform:uppercase;color:var(--gold);letter-spacing:.01em}
+.ts-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.375rem,1.05rem + 1.2vw,1.75rem);line-height:1.05;min-block-size:1.05em;text-transform:uppercase;color:var(--gold);letter-spacing:.01em}
 .track-scarcity.low .ts-big,.track-scarcity.full .ts-big{color:#ff8580}
 .ts-sub{font:600 .8125rem/1.3 var(--body);color:var(--dim);margin-block-start:.2rem}
 .pips{display:flex;gap:.3125rem;flex-wrap:wrap;align-items:center}
@@ -355,6 +355,28 @@ input.board-text{font-family:var(--board);font-size:max(1.3125rem,1em);letter-sp
 .status-line.err{color:#fca5a5}
 .status-line.warn{color:#fde68a}
 
+/* SKELETON SHIMMERS (compositor-only transform, reduced-motion safe) */
+.skel{position:relative;overflow:hidden;border-radius:.4375rem;background:#1c1e2a;display:block}
+.skel-card{border-radius:.6875rem;border:1px solid var(--edge);background:#111219;padding:.625rem .75rem;display:flex;flex-direction:column;gap:.45rem;min-block-size:3.75rem}
+.skel-stage{border-radius:.5625rem;border:1px solid var(--edge);background:var(--panel);padding:.625rem .6875rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-block-size:2.75rem}
+.skel-bar{height:.875rem}
+.skel-bar.sm{height:.6875rem}
+.skel-bar.lg{height:1em}
+.skel-pip{width:.875rem;height:.875rem;border-radius:.25rem;background:#1c1e2a;position:relative;overflow:hidden}
+.canvas-card.is-loading::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.055) 50%,transparent 75%);transform:translateX(-100%)}
+@media (prefers-reduced-motion:no-preference){
+  .skel::after,.skel-pip::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.085) 50%,transparent 80%);
+    transform:translateX(-100%);
+    animation:shimmer 1.35s ease-in-out infinite;
+  }
+  .canvas-card.is-loading::after{animation:shimmer 1.35s ease-in-out infinite}
+}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+
 /* PICKER LIST */
 .search-wrap{margin-block-start:.625rem}
 .list{height:15.5rem;overflow-y:auto;margin-block-start:.5rem;display:grid;grid-auto-rows:max-content;align-content:start;gap:.375rem;padding-inline-end:.25rem}
@@ -463,6 +485,7 @@ footer p{margin:0}
   }
   .meter-track,.pip{border:1px solid CanvasText}
   .meter-fill,.pip.taken{background:Highlight}
+  .skel,.skel-pip{border:1px solid GrayText}
   .swatch{forced-color-adjust:none;border:1px solid CanvasText}
 }
 </style>
@@ -488,10 +511,10 @@ footer p{margin:0}
     <div class="banner-left">
       <span class="live-dot" aria-hidden="true"></span>
       <div>
-        <div class="banner-big" id="banner-big">CHECKING FREE CODE…</div>
+        <div class="banner-big" id="banner-big"><span class="skel skel-bar lg" style="width:15rem" aria-hidden="true"></span><span class="visually-hidden">Checking free code</span></div>
         <div class="banner-meta">
           <code id="banner-code"></code>
-          <span id="banner-note">verifying live availability…</span>
+          <span id="banner-note">verifying live spots…</span>
           <div class="meter-track" id="banner-meter" aria-hidden="true" hidden><div class="meter-fill" id="banner-meter-fill" style="width:0%"></div></div>
         </div>
       </div>
@@ -561,8 +584,11 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
               <label for="search-input" class="visually-hidden" id="search-label">Search tracks</label>
               <input type="search" id="search-input" name="q" placeholder="Search tracks…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
             </search>
-            <div class="list" id="picker-list">
-              <div class="hint" style="padding:.75rem .25rem">Loading tracks…</div>
+            <div class="list" id="picker-list" aria-busy="true">
+              <div class="skel-card" aria-hidden="true"><span class="skel skel-bar" style="width:62%"></span><span class="skel skel-bar sm" style="width:48%"></span></div>
+              <div class="skel-card" aria-hidden="true"><span class="skel skel-bar" style="width:54%"></span><span class="skel skel-bar sm" style="width:42%"></span></div>
+              <div class="skel-card" aria-hidden="true"><span class="skel skel-bar" style="width:68%"></span><span class="skel skel-bar sm" style="width:50%"></span></div>
+              <div class="skel-card" aria-hidden="true"><span class="skel skel-bar" style="width:58%"></span><span class="skel skel-bar sm" style="width:44%"></span></div>
             </div>
             <div class="stages-box" id="stages-box" hidden>
               <div class="label" id="stages-label">Select a stage</div>
@@ -670,19 +696,19 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
 
             <div class="track-scarcity" id="track-scarcity">
               <div>
-                <div class="ts-big" id="ts-big">CHECKING LIVE TRACK SPOTS…</div>
-                <div class="ts-sub" id="ts-sub">Limited physical spots per track · first come, first served</div>
+                <div class="ts-big" id="ts-big"><span class="skel skel-bar lg" style="width:17rem;max-width:70vw" aria-hidden="true"></span><span class="visually-hidden">Checking live track spots</span></div>
+                <div class="ts-sub" id="ts-sub"><span class="skel skel-bar sm" style="width:13rem;max-width:60vw;margin-top:.35rem" aria-hidden="true"></span></div>
               </div>
-              <div class="pips" id="ts-pips" aria-hidden="true"></div>
+              <div class="pips" id="ts-pips" aria-hidden="true"><span class="skel-pip"></span><span class="skel-pip"></span><span class="skel-pip"></span><span class="skel-pip"></span><span class="skel-pip"></span><span class="skel-pip"></span><span class="skel-pip"></span><span class="skel-pip"></span></div>
             </div>
 
             <div class="canvases">
-              <div class="canvas-card">
+              <div class="canvas-card is-loading" id="card-zoom">
                 <canvas id="cv-zoom" role="img" aria-label="Close-up preview of your board on the selected track"></canvas>
                 <span class="canvas-tag" aria-hidden="true">Close-up · exact in-game spot</span>
-                <div class="canvas-msg" id="zoom-msg">Pick a track to load its geometry…</div>
+                <div class="canvas-msg" id="zoom-msg">Loading track preview…</div>
               </div>
-              <div class="canvas-card">
+              <div class="canvas-card is-loading" id="card-full">
                 <canvas id="cv-full" role="img" aria-label="Full circuit map showing where your board stands"></canvas>
                 <span class="canvas-tag" aria-hidden="true">Full circuit · your spot</span>
                 <div class="canvas-msg" id="full-msg" hidden></div>
@@ -1056,6 +1082,7 @@ async function loadCatalog() {
       await selectTrack(state.tracks[0].key, state.tracks[0].name, state.tracks[0].outline);
     }
   } catch (e) {
+    $("#picker-list").removeAttribute("aria-busy");
     $("#picker-list").innerHTML = `<div class="hint" style="color:#fca5a5">✕ Could not load tracks: ${esc(e.message)}</div>`;
   }
 }
@@ -1074,6 +1101,7 @@ function setMode(mode) {
 function renderPickerList() {
   const q = $("#search-input").value.trim().toLowerCase();
   const listEl = $("#picker-list");
+  listEl.removeAttribute("aria-busy");
   if (state.mode === "tracks") {
     const rows = state.tracks.filter((t) =>
       !q || String(t.name || "").toLowerCase().includes(q) || String(t.author || "").toLowerCase().includes(q)
@@ -1130,7 +1158,8 @@ async function selectCup(cup) {
   renderPickerList();
   $("#stages-box").hidden = false;
   $("#stages-label").textContent = `${cup.name} · pick a stage`;
-  $("#stage-list").innerHTML = `<div class="hint">Checking stages…</div>`;
+  $("#stage-list").setAttribute("aria-busy", "true");
+  $("#stage-list").innerHTML = `<div class="skel-stage" aria-hidden="true"><span class="skel skel-bar" style="width:58%"></span><span class="skel skel-bar sm" style="width:3.8rem"></span></div><div class="skel-stage" aria-hidden="true"><span class="skel skel-bar" style="width:66%"></span><span class="skel skel-bar sm" style="width:3.8rem"></span></div>`;
 
   const keys = cup.stages.map((s) => s.key).filter(Boolean);
   const missing = keys.filter((k) => !state.trackMetaCache.has(k));
@@ -1161,6 +1190,7 @@ async function selectCup(cup) {
 }
 
 function renderStageButtons(cup) {
+  $("#stage-list").removeAttribute("aria-busy");
   $("#stage-list").innerHTML = cup.stages.map((st, i) => {
     const status = stageStatus(cup, i);
     const meta = state.trackMetaCache.get(st.key);
@@ -1221,6 +1251,8 @@ async function selectTrack(trackKey, trackName, _outline, fromCup = false) {
     : "Community track";
   $("#preview-title").textContent = state.selectedTrackName;
   $("#preview-sub").textContent = `${subPrefix} · loading geometry…`;
+  $("#card-zoom").classList.add("is-loading");
+  $("#card-full").classList.add("is-loading");
   $("#zoom-msg").textContent = "Loading track geometry & live boards…";
   $("#zoom-msg").hidden = false;
   $("#full-msg").hidden = true;
@@ -1251,6 +1283,8 @@ async function selectTrack(trackKey, trackName, _outline, fromCup = false) {
     ]);
 
     if (state.selectedTrackKey !== reqKey) return;
+    $("#card-zoom").classList.remove("is-loading");
+    $("#card-full").classList.remove("is-loading");
     state.selectedTrackObj = levelObj;
     state.existingPlots = plots;
     const km = (levelObj.lap / PER_METRE / 1000).toFixed(1);
@@ -1259,6 +1293,8 @@ async function selectTrack(trackKey, trackName, _outline, fromCup = false) {
     recomputePreview();
   } catch (e) {
     if (state.selectedTrackKey !== reqKey) return;
+    $("#card-zoom").classList.remove("is-loading");
+    $("#card-full").classList.remove("is-loading");
     $("#zoom-msg").textContent = e.message || "Could not load track.";
     $("#zoom-msg").hidden = false;
     $("#spot-desc").textContent = `✕ ${e.message || "Track unavailable."}`;
