@@ -75,11 +75,48 @@ h1,h2,h3{font-family:var(--display);font-weight:900;font-style:italic;text-trans
 @media(max-width:520px){.discord span{display:none}.discord{padding:0 11px}.brandmark img{width:44px}.brandmark span{font-size:19px}}
 @media(min-width:900px){.top-in{min-height:84px}.brandmark img{width:64px}.brandmark span{font-size:26px}}
 
-/* VIP CODE BANNER (only shown when ?code=... is in URL) */
-.code-banner{background:linear-gradient(90deg,rgba(245,197,24,.18),rgba(232,52,47,.16));border-top:1px solid rgba(245,197,24,.35);border-bottom:1px solid rgba(245,197,24,.28);padding:10px 0}
-.code-banner-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 14px/1.3 var(--body)}
-.code-banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,16,21,.75);color:var(--gold);padding:3px 8px;border-radius:6px;border:1px solid rgba(245,197,24,.35);font-size:14px}
-.code-banner a{color:#fff;background:var(--gold);color:#0f1015;text-decoration:none;padding:6px 13px;border-radius:8px;font:900 italic 15px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+/* VIP CODE / URGENCY BANNER */
+.code-banner{background:linear-gradient(95deg,rgba(232,52,47,.26),rgba(245,197,24,.18) 55%,rgba(232,52,47,.20));border-top:1px solid rgba(245,197,24,.45);border-bottom:1px solid rgba(245,197,24,.35);padding:14px 0}
+.code-banner.urgent{background:linear-gradient(95deg,rgba(232,52,47,.38),rgba(232,52,47,.18) 55%,rgba(245,197,24,.22));border-color:rgba(232,52,47,.65)}
+.code-banner.gone{background:linear-gradient(95deg,rgba(232,52,47,.22),rgba(23,24,32,.95));border-color:rgba(232,52,47,.42)}
+.code-banner-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.banner-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.live-dot{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(245,197,24,.7);animation:pulseDot 1.6s infinite;flex:none}
+.code-banner.urgent .live-dot{background:var(--red);box-shadow:0 0 0 0 rgba(232,52,47,.8)}
+.code-banner.gone .live-dot{background:#71717a;animation:none}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(245,197,24,.7)}70%{box-shadow:0 0 0 10px rgba(245,197,24,0)}100%{box-shadow:0 0 0 0 rgba(245,197,24,0)}}
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
+.banner-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(22px,3.2vw,30px);line-height:1;text-transform:uppercase;color:#fff;letter-spacing:.015em}
+.banner-big .num{color:var(--gold)}
+.code-banner.urgent .banner-big .num{color:#ff6b66}
+.banner-meta{font:600 13px/1.3 var(--body);color:var(--soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code-banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,16,21,.82);color:var(--gold);padding:3px 8px;border-radius:6px;border:1px solid rgba(245,197,24,.38);font-size:13px}
+.banner-cta{background:var(--gold);color:#0f1015;text-decoration:none;padding:10px 18px;border-radius:10px;font:900 italic 19px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.banner-cta:hover{filter:brightness(1.06)}
+.code-banner.urgent .banner-cta{background:var(--red);color:#fff}
+.meter-track{width:min(220px,100%);height:8px;border-radius:999px;background:rgba(15,16,21,.72);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .35s ease}
+
+/* BIG SCARCITY BOXES INSIDE STUDIO */
+.voucher-urgency{margin-top:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(145deg,rgba(245,197,24,.16),rgba(232,52,47,.12));border:1px solid rgba(245,197,24,.45)}
+.voucher-urgency.hot{background:linear-gradient(145deg,rgba(232,52,47,.26),rgba(245,197,24,.10));border-color:rgba(232,52,47,.65)}
+.vu-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vu-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:32px;line-height:.95;text-transform:uppercase;color:#fff}
+.vu-big .hi{color:var(--gold)}
+.voucher-urgency.hot .vu-big .hi{color:#ff6b66}
+.vu-sub{font:600 12px/1.35 var(--body);color:var(--soft);margin-top:5px}
+.voucher-urgency .meter-track{width:100%;margin-top:9px;height:9px}
+
+.track-scarcity{margin-bottom:12px;padding:12px 15px;border-radius:13px;background:#111219;border:1px solid rgba(245,197,24,.32);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.track-scarcity.low{border-color:rgba(232,52,47,.62);background:rgba(232,52,47,.12)}
+.track-scarcity.full{border-color:rgba(232,52,47,.75);background:rgba(232,52,47,.18)}
+.ts-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(22px,2.8vw,28px);line-height:1;text-transform:uppercase;color:var(--gold);letter-spacing:.01em}
+.track-scarcity.low .ts-big,.track-scarcity.full .ts-big{color:#ff6b66}
+.ts-sub{font:600 12px/1.2 var(--body);color:var(--dim);margin-top:3px}
+.pips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.pip{width:14px;height:14px;border-radius:4px;border:1.5px solid rgba(245,197,24,.7);background:rgba(245,197,24,.22)}
+.pip.taken{background:var(--red);border-color:var(--red);opacity:.88}
+.track-scarcity.low .pip:not(.taken){border-color:#ff6b66;background:rgba(232,52,47,.25)}
 
 /* HERO */
 .hero{padding:18px 0 42px}
@@ -259,8 +296,18 @@ footer p{margin:0}
 
 <div class="code-banner" id="code-banner" hidden>
   <div class="wrap code-banner-in">
-    <span>Free 7-day sponsor code loaded: <code id="banner-code"></code> — <span id="banner-note">verifying…</span></span>
-    <a href="#studio">Claim Your Spot ↓</a>
+    <div class="banner-left">
+      <span class="live-dot" aria-hidden="true"></span>
+      <div>
+        <div class="banner-big" id="banner-big">CHECKING FREE CODE…</div>
+        <div class="banner-meta">
+          <code id="banner-code"></code>
+          <span id="banner-note">verifying live availability…</span>
+          <div class="meter-track" id="banner-meter" hidden><div class="meter-fill" id="banner-meter-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+    <a class="banner-cta" id="banner-cta" href="#studio">Claim Your Spot ↓</a>
   </div>
 </div>
 
@@ -376,6 +423,14 @@ footer p{margin:0}
               <button type="button" class="btn-sm" id="code-check-btn">Check</button>
             </div>
             <div class="status-line" id="code-status"></div>
+            <div class="voucher-urgency" id="voucher-urgency" hidden>
+              <div class="vu-top">
+                <div class="vu-big" id="vu-big"></div>
+                <span class="pill gold" id="vu-pill">7 DAYS · FREE</span>
+              </div>
+              <div class="vu-sub" id="vu-sub"></div>
+              <div class="meter-track" id="vu-meter" hidden><div class="meter-fill" id="vu-meter-fill" style="width:0%"></div></div>
+            </div>
             <div class="status-line" id="submit-status"></div>
             <button type="button" class="btn-primary" id="submit-btn" disabled>Enter a Code to Place Live</button>
 
@@ -412,6 +467,14 @@ footer p{margin:0}
                 <div class="preview-sub" id="preview-sub">Live geometry from the game server</div>
               </div>
               <a class="race-link" id="race-track-link" href="#get-app" hidden>Race this track →</a>
+            </div>
+
+            <div class="track-scarcity" id="track-scarcity" hidden>
+              <div>
+                <div class="ts-big" id="ts-big">—</div>
+                <div class="ts-sub" id="ts-sub">Limited physical spots per track · first come, first served</div>
+              </div>
+              <div class="pips" id="ts-pips" aria-hidden="true"></div>
             </div>
 
             <div class="canvases">
@@ -595,6 +658,76 @@ function appUriForCurrent() {
 
 // ------------------------------------------------------------------ Voucher verification
 
+function renderVoucherUrgency(data, errReason = "") {
+  const banner = $("#code-banner");
+  const box = $("#voucher-urgency");
+  if (!data && !errReason) {
+    box.hidden = true;
+    return;
+  }
+  if (!data) {
+    box.hidden = true;
+    if (!banner.hidden) {
+      banner.className = "code-banner gone";
+      const usedUp = /already been used|redeemed/i.test(errReason);
+      $("#banner-big").innerHTML = usedUp
+        ? `ALL FREE SPOTS CLAIMED`
+        : esc(errReason.toUpperCase());
+      $("#banner-note").textContent = usedUp
+        ? "Missed this drop? Grab the game free or join Discord for the next one."
+        : errReason;
+      $("#banner-meter").hidden = true;
+      $("#banner-cta").textContent = "Get the Game ↓";
+      $("#banner-cta").href = "#get-app";
+    }
+    return;
+  }
+
+  const left = Math.max(0, Number(data.uses_left ?? 1));
+  const maxUses = Math.max(left, Number(data.max_uses ?? left));
+  const claimed = Math.max(0, maxUses - left);
+  const pct = maxUses > 1 ? Math.round((claimed / maxUses) * 100) : 0;
+  const hot = left <= 2 || (maxUses > 1 && left / maxUses <= 0.35);
+  const szNote = Number(data.max_size) >= 4 ? "Small 1× or Big 4×" : "Small 1× only";
+
+  const headline = left === 1
+    ? (maxUses > 1
+        ? `LAST <span class="num hi">1 OF ${maxUses}</span> FREE BOARDS LEFT!`
+        : `LAST <span class="num hi">1</span> FREE 7-DAY SPOT READY!`)
+    : maxUses > 1
+      ? `ONLY <span class="num hi">${left} OF ${maxUses}</span> FREE BOARDS LEFT`
+      : `ONLY <span class="num hi">${left}</span> FREE BOARDS LEFT`;
+
+  // Top banner (always show once a code is verified so scarcity stays front-and-center)
+  banner.hidden = false;
+  banner.className = `code-banner${hot ? " urgent" : ""}`;
+  $("#banner-code").textContent = data.code;
+  $("#banner-big").innerHTML = headline;
+  $("#banner-note").textContent = `${data.days} days · ${szNote}${maxUses > 1 ? ` · ${pct}% claimed` : " · single-use"}`;
+  $("#banner-cta").textContent = "Claim Now ↓";
+  $("#banner-cta").href = "#studio";
+  if (maxUses > 1) {
+    $("#banner-meter").hidden = false;
+    $("#banner-meter-fill").style.width = `${Math.max(8, pct)}%`;
+  } else {
+    $("#banner-meter").hidden = true;
+  }
+
+  // Studio claim box meter
+  box.hidden = false;
+  box.className = `voucher-urgency${hot ? " hot" : ""}`;
+  $("#vu-big").innerHTML = headline;
+  $("#vu-pill").textContent = hot ? "GOING FAST" : `${data.days} DAYS · FREE`;
+  $("#vu-pill").className = hot ? "pill red" : "pill gold";
+  $("#vu-sub").textContent = `${szNote} · First come, first served · Goes live in-game immediately`;
+  if (maxUses > 1) {
+    $("#vu-meter").hidden = false;
+    $("#vu-meter-fill").style.width = `${Math.max(8, pct)}%`;
+  } else {
+    $("#vu-meter").hidden = true;
+  }
+}
+
 async function checkVoucher(silent = false) {
   const code = $("#code-input").value.trim().toUpperCase();
   const statusEl = $("#code-status");
@@ -605,41 +738,36 @@ async function checkVoucher(silent = false) {
       statusEl.textContent = "";
     }
     $("#nocode-box").hidden = false;
+    renderVoucherUrgency(null);
     syncSizeAvailability();
     updateSubmitButton();
     return;
   }
   $("#code-check-btn").disabled = true;
   statusEl.className = "status-line warn";
-  statusEl.textContent = "Checking code…";
+  statusEl.textContent = "Checking live spots…";
   try {
     const { data } = await callWebSponsor({ action: "check", code });
     if (data.ok) {
       state.voucher = data;
       $("#code-input").value = data.code;
-      const szNote = data.max_size >= 4 ? "Small 1× or Big 4×" : "Small 1× only";
-      const usesNote = `${data.uses_left} use${data.uses_left === 1 ? "" : "s"} left`;
-      statusEl.className = "status-line ok";
-      statusEl.textContent = `Valid code · ${data.days} days · ${szNote} · ${usesNote}`;
+      statusEl.className = "status-line";
+      statusEl.textContent = "";
       $("#nocode-box").hidden = true;
-      if (!$("#code-banner").hidden) {
-        $("#banner-code").textContent = data.code;
-        $("#banner-note").textContent = `${data.days} days · ${szNote} · ${usesNote}`;
-      }
+      renderVoucherUrgency(data);
     } else {
       state.voucher = null;
       statusEl.className = "status-line err";
       statusEl.textContent = data.reason || "Invalid code";
       $("#nocode-box").hidden = false;
-      if (!$("#code-banner").hidden) {
-        $("#banner-note").textContent = data.reason || "code unavailable";
-      }
+      renderVoucherUrgency(null, data.reason || "Invalid code");
     }
   } catch (e) {
     state.voucher = null;
     statusEl.className = "status-line err";
     statusEl.textContent = "Could not reach the server — try again.";
     $("#nocode-box").hidden = false;
+    renderVoucherUrgency(null, "Server unreachable");
   } finally {
     $("#code-check-btn").disabled = false;
     syncSizeAvailability();
@@ -974,16 +1102,33 @@ function recomputePreview() {
   const what = state.kind === "billboard" ? "BILLBOARD" : "ROAD";
 
   const roomPill = $("#room-pill");
+  const tsBar = $("#track-scarcity");
+  tsBar.hidden = false;
+  const low = left > 0 && left <= Math.max(2, Math.floor(cap / 3));
+  tsBar.className = `track-scarcity${left <= 0 ? " full" : low ? " low" : ""}`;
   if (left <= 0) {
     roomPill.textContent = `SOLD OUT (${taken}/${cap})`;
     roomPill.className = "pill red";
+    $("#ts-big").textContent = `SOLD OUT — 0 OF ${cap} ${what} SPOTS LEFT`;
+    $("#ts-sub").textContent = `Try switching to ${state.kind === "road" ? "Billboard" : "Road Band"} or pick another track.`;
   } else if (candidate && !layout.fits) {
     roomPill.textContent = "NO ROOM FOR THIS SIZE";
     roomPill.className = "pill red";
+    $("#ts-big").textContent = `${left} OF ${cap} ${what} SPOT${left === 1 ? "" : "S"} LEFT`;
+    $("#ts-sub").textContent = layout.reason;
   } else {
-    roomPill.textContent = `${left} OF ${cap} ${what} FREE`;
-    roomPill.className = left <= 1 ? "pill red" : "pill gold";
+    roomPill.textContent = `${left} OF ${cap} ${what} LEFT`;
+    roomPill.className = low ? "pill red" : "pill gold";
+    $("#ts-big").textContent = left === 1
+      ? `LAST 1 OF ${cap} ${what} SPOTS LEFT ON THIS TRACK!`
+      : `ONLY ${left} OF ${cap} ${what} SPOTS LEFT ON THIS TRACK`;
+    $("#ts-sub").textContent = `${taken} taken · each track only fits ${cap} ${state.kind} boards at once`;
   }
+  const pipsHtml = [];
+  for (let i = 0; i < cap; i++) {
+    pipsHtml.push(`<span class="pip${i < taken ? " taken" : ""}" title="${i < taken ? "Taken" : "Open spot"}"></span>`);
+  }
+  $("#ts-pips").innerHTML = pipsHtml.join("");
 
   const placedBoard = state.placedOrderId ? layout.boards.find((b) => b.transaction === state.placedOrderId) : null;
   if (placedBoard) {
@@ -1085,10 +1230,19 @@ async function submitBoard() {
     $("#success-card").hidden = false;
 
     state.voucher = null;
+    $("#voucher-urgency").hidden = true;
+    const leftAfter = Math.max(0, Number(data.uses_left ?? 0));
     $("#code-status").className = "status-line ok";
-    $("#code-status").textContent = Number(data.uses_left) <= 0
-      ? "Code redeemed (0 uses left)."
-      : `Code redeemed (${data.uses_left} use${data.uses_left === 1 ? "" : "s"} left for others).`;
+    $("#code-status").textContent = leftAfter <= 0
+      ? "Claimed! That was the last free spot on this code."
+      : `Claimed! Only ${leftAfter} spot${leftAfter === 1 ? "" : "s"} left for others on this code.`;
+    if (!$("#code-banner").hidden) {
+      $("#code-banner").className = "code-banner";
+      $("#banner-big").textContent = "SPOT CLAIMED — YOUR BOARD IS LIVE!";
+      $("#banner-note").textContent = leftAfter <= 0 ? "0 spots left on this code" : `${leftAfter} spot${leftAfter === 1 ? "" : "s"} left for others`;
+      $("#banner-cta").textContent = "Drive Past It ↓";
+      $("#banner-cta").href = "#get-app";
+    }
 
     state.placedOrderId = String(data.order_id || "");
     state.existingPlots = await fetchActivePlots(state.selectedTrackKey).catch(() => state.existingPlots);
