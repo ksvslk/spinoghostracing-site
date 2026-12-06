@@ -37,11 +37,12 @@
 <link rel="preload" href="../fonts/Barlow-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-display:swap;src:url(../fonts/BarlowCondensed-BlackItalic.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial Narrow"),local("Impact"),local("Helvetica Neue");size-adjust:80%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Fallback";font-weight:900;font-style:italic;src:local("Arial");size-adjust:67.57%;ascent-override:147.99%;descent-override:29.6%;line-gap-override:0%}
 @font-face{font-family:"Barlow Condensed Black";font-weight:900;font-style:normal;font-display:swap;src:url(../fonts/BarlowCondensed-Black.ttf) format("truetype")}
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(../fonts/Barlow-Regular.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(../fonts/Barlow-SemiBold.woff2) format("woff2")}
-@font-face{font-family:"Barlow Fallback";src:local("Helvetica Neue"),local("Arial"),local("Roboto");size-adjust:96%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Barlow Fallback";font-weight:400;src:local("Arial");size-adjust:96.07%;ascent-override:104.09%;descent-override:20.82%;line-gap-override:0%}
+@font-face{font-family:"Barlow Fallback";font-weight:600;src:local("Arial");size-adjust:89.2%;ascent-override:112.1%;descent-override:22.4%;line-gap-override:0%}
 
 :root{
   --bg:#0f1015; --panel:#171820; --panel-2:#20212b; --ink:#f3f4f6; --soft:#d3d6dc; --dim:#9ea3ad;
@@ -77,7 +78,6 @@ body{
   margin:0;
   color:var(--ink);
   font:400 1rem/1.5 var(--body);
-  font-size-adjust:from-font;
   overflow-wrap:break-word;
   background:
     radial-gradient(60rem 35rem at 78% 2.5rem,rgba(232,52,47,.25),transparent 62%) no-repeat,
@@ -155,10 +155,6 @@ h1,h2,h3{
   letter-spacing:.008em;
   margin:0;
   text-wrap:balance;
-  font-size-adjust:cap-height from-font;
-}
-@supports not (font-size-adjust:from-font){
-  body{line-height:1.52}
 }
 p,li{text-wrap:pretty}
 .red{color:var(--red)}
@@ -172,12 +168,12 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
 .brandmark img{width:3.25rem;height:auto;flex:none}
 .brandmark span{font:900 italic 1.375rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .top-actions{display:flex;align-items:center;gap:.5rem;flex:none;flex-wrap:wrap}
-.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--target-size);padding:.5rem .9375rem;border-radius:.625rem;background:var(--red-btn);color:#fff;text-decoration:none;font:900 italic 1.0625rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--target-size);min-inline-size:7.25rem;padding:.5rem .9375rem;border-radius:.625rem;background:var(--red-btn);color:#fff;text-decoration:none;font:900 italic 1.0625rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
 .nav-cta:hover{filter:brightness(1.1);box-shadow:0 4px 16px rgba(212,40,35,.4)}
-.discord{display:inline-flex;align-items:center;justify-content:center;gap:.4375rem;min-block-size:var(--target-size);min-inline-size:var(--target-size);padding:.5rem .8125rem;border-radius:.625rem;background:#4e5ae6;color:#fff;text-decoration:none;font:600 .875rem/1 var(--body)}
+.discord{display:inline-flex;align-items:center;justify-content:center;gap:.4375rem;min-block-size:var(--target-size);min-inline-size:6.375rem;padding:.5rem .8125rem;border-radius:.625rem;background:#4e5ae6;color:#fff;text-decoration:none;font:600 .875rem/1 var(--body)}
 .discord svg{width:1.125rem;height:1.125rem;fill:currentColor;flex:none}
 .discord:hover{filter:brightness(1.1);box-shadow:0 4px 14px rgba(78,90,230,.38)}
-@media (max-width:34rem){.discord span{display:none}.discord{padding:.5rem .6875rem}.brandmark img{width:2.35rem}.brandmark span{font-size:1.125rem}.nav-cta{padding:.5rem .75rem;font-size:.95rem}.top-in{padding-block:.35rem;gap:.5rem}}
+@media (max-width:34rem){.discord span{display:none}.discord{padding:.5rem .6875rem;min-inline-size:var(--target-size)}.brandmark img{width:2.35rem}.brandmark span{font-size:1.125rem}.nav-cta{padding:.5rem .75rem;font-size:.95rem;min-inline-size:6.25rem}.top-in{padding-block:.35rem;gap:.5rem}}
 @media (min-width:56.25rem){.top-in{min-block-size:5.25rem}.brandmark img{width:4rem}.brandmark span{font-size:1.625rem}}
 
 /* VIP CODE / URGENCY BANNER */
