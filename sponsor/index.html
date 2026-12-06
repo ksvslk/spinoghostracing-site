@@ -176,74 +176,47 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
 @media (max-width:34rem){.discord span{display:none}.discord{padding:.5rem .6875rem;min-inline-size:var(--target-size)}.brandmark img{width:2.35rem}.brandmark span{font-size:1.125rem}.nav-cta{padding:.5rem .75rem;font-size:.95rem;min-inline-size:6.25rem}.top-in{padding-block:.35rem;gap:.5rem}}
 @media (min-width:56.25rem){.top-in{min-block-size:5.25rem}.brandmark img{width:4rem}.brandmark span{font-size:1.625rem}}
 
-/* VIP CODE / URGENCY BANNER */
+/* CODE STATUS BANNER */
 .code-banner{
-  background:linear-gradient(95deg var(--in-oklab),rgba(232,52,47,.26),rgba(245,197,24,.18) 55%,rgba(232,52,47,.20));
-  border-block-start:1px solid rgba(245,197,24,.45);
-  border-block-end:1px solid rgba(245,197,24,.35);
+  background:var(--panel);
+  border-block-start:1px solid var(--edge);
+  border-block-end:1px solid rgba(245,197,24,.34);
   padding-block:.875rem;
   min-block-size:4.75rem;
 }
-.code-banner.urgent{
-  background:linear-gradient(95deg var(--in-oklab),rgba(232,52,47,.38),rgba(232,52,47,.18) 55%,rgba(245,197,24,.22));
-  border-color:rgba(232,52,47,.65);
-}
 .code-banner.gone{
-  background:linear-gradient(95deg var(--in-oklab),rgba(232,52,47,.22),rgba(23,24,32,.95));
-  border-color:rgba(232,52,47,.42);
+  border-block-end-color:rgba(232,52,47,.38);
 }
 .code-banner-in{display:flex;align-items:center;justify-content:space-between;gap:.875rem;flex-wrap:wrap}
 .banner-left{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;min-inline-size:0}
-.live-dot{position:relative;width:.6875rem;height:.6875rem;border-radius:50%;background:var(--gold);flex:none}
-.code-banner.urgent .live-dot{background:var(--red)}
+.live-dot{width:.5625rem;height:.5625rem;border-radius:50%;background:var(--green);flex:none}
 .code-banner.gone .live-dot{background:#71717a}
-@media (prefers-reduced-motion:no-preference){
-  .live-dot::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    border-radius:50%;
-    background:inherit;
-    animation:pulseRing 1.8s ease-out 2;
-    opacity:0;
-  }
-  .code-banner.gone .live-dot::after{animation:none}
-}
-@keyframes pulseRing{
-  0%{transform:scale(1);opacity:.75}
-  100%{transform:scale(2.8);opacity:0}
-}
 .banner-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.375rem,1.05rem + 1.4vw,1.875rem);line-height:1.05;min-block-size:1.05em;text-transform:uppercase;color:#fff;letter-spacing:.015em}
 .banner-big .num{color:var(--gold)}
-.code-banner.urgent .banner-big .num{color:#ff8580}
 .banner-meta{font:600 .875rem/1.35 var(--body);color:var(--soft);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-block-start:.2rem}
-.code-banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,16,21,.86);color:var(--gold);padding:.1875rem .5rem;border-radius:.375rem;border:1px solid rgba(245,197,24,.45);font-size:.8125rem}
-.banner-cta{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--target-size);min-inline-size:9.5rem;background:var(--gold);color:#0f1015;text-decoration:none;padding:.625rem 1.125rem;border-radius:.625rem;font:900 italic 1.1875rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
-.banner-cta:hover{filter:brightness(1.06);box-shadow:0 4px 16px rgba(245,197,24,.35)}
-.code-banner.urgent .banner-cta{background:var(--red-btn);color:#fff}
-.meter-track{width:min(13.75rem,100%);height:.5rem;border-radius:999px;background:rgba(15,16,21,.75);overflow:hidden;border:1px solid rgba(255,255,255,.18)}
-.meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg var(--in-oklab),var(--gold),var(--red));transition:width .35s ease}
+.code-banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0c0d12;color:var(--gold);padding:.1875rem .5rem;border-radius:.375rem;border:1px solid rgba(245,197,24,.35);font-size:.8125rem}
+.banner-cta{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--target-size);min-inline-size:10.5rem;background:var(--gold);color:#0f1015;text-decoration:none;padding:.625rem 1.125rem;border-radius:.625rem;font:900 italic 1.1875rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.banner-cta:hover{filter:brightness(1.06)}
+.meter-track{width:min(13.75rem,100%);height:.4375rem;border-radius:999px;background:#0c0d12;overflow:hidden;border:1px solid var(--edge)}
+.meter-fill{height:100%;border-radius:999px;background:var(--gold);transition:width .35s ease}
 
-/* BIG SCARCITY BOXES INSIDE STUDIO */
-.voucher-urgency{margin-block-start:.75rem;padding:.875rem 1rem;border-radius:.875rem;background:linear-gradient(145deg var(--in-oklab),rgba(245,197,24,.16),rgba(232,52,47,.12));border:1px solid rgba(245,197,24,.48)}
-.voucher-urgency.hot{background:linear-gradient(145deg var(--in-oklab),rgba(232,52,47,.26),rgba(245,197,24,.10));border-color:rgba(232,52,47,.68)}
+/* SPOT COUNT READOUTS INSIDE STUDIO */
+.voucher-urgency{margin-block-start:.75rem;padding:.875rem 1rem;border-radius:.875rem;background:#111219;border:1px solid rgba(245,197,24,.34)}
 .vu-top{display:flex;align-items:baseline;justify-content:space-between;gap:.625rem;flex-wrap:wrap}
-.vu-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.625rem,1.25rem + 1.2vw,2rem);line-height:1;text-transform:uppercase;color:#fff}
+.vu-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.5rem,1.2rem + 1vw,1.875rem);line-height:1;text-transform:uppercase;color:#fff}
 .vu-big .hi{color:var(--gold)}
-.voucher-urgency.hot .vu-big .hi{color:#ff8580}
-.vu-sub{font:600 .8125rem/1.4 var(--body);color:var(--soft);margin-block-start:.375rem}
-.voucher-urgency .meter-track{width:100%;margin-block-start:.5625rem;height:.5625rem}
+.vu-sub{font:500 .8125rem/1.4 var(--body);color:var(--dim);margin-block-start:.375rem}
+.voucher-urgency .meter-track{width:100%;margin-block-start:.5625rem;height:.5rem}
 
-.track-scarcity{margin-block-end:.75rem;padding:.75rem .9375rem;border-radius:.8125rem;background:#111219;border:1px solid rgba(245,197,24,.36);display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;min-block-size:4.75rem}
-.track-scarcity.low{border-color:rgba(232,52,47,.65);background:rgba(232,52,47,.12)}
-.track-scarcity.full{border-color:rgba(232,52,47,.78);background:rgba(232,52,47,.18)}
-.ts-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.375rem,1.05rem + 1.2vw,1.75rem);line-height:1.05;min-block-size:1.05em;text-transform:uppercase;color:var(--gold);letter-spacing:.01em}
-.track-scarcity.low .ts-big,.track-scarcity.full .ts-big{color:#ff8580}
-.ts-sub{font:600 .8125rem/1.3 var(--body);color:var(--dim);margin-block-start:.2rem}
+.track-scarcity{margin-block-end:.75rem;padding:.75rem .9375rem;border-radius:.8125rem;background:#111219;border:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;min-block-size:4.75rem}
+.track-scarcity.full{border-color:rgba(232,52,47,.5)}
+.ts-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.375rem,1.05rem + 1.2vw,1.75rem);line-height:1.05;min-block-size:1.05em;text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.ts-big .hi{color:var(--gold)}
+.track-scarcity.full .ts-big{color:#fca5a5}
+.ts-sub{font:500 .8125rem/1.3 var(--body);color:var(--dim);margin-block-start:.2rem}
 .pips{display:flex;gap:.3125rem;flex-wrap:wrap;align-items:center}
-.pip{width:.875rem;height:.875rem;border-radius:.25rem;border:1.5px solid rgba(245,197,24,.78);background:rgba(245,197,24,.22)}
-.pip.taken{background:var(--red);border-color:var(--red);opacity:.9}
-.track-scarcity.low .pip:not(.taken){border-color:#ff8580;background:rgba(232,52,47,.25)}
+.pip{width:.8125rem;height:.8125rem;border-radius:.25rem;border:1.5px solid rgba(245,197,24,.55);background:rgba(245,197,24,.14)}
+.pip.taken{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.35)}
 
 /* HERO */
 .hero{padding-block:1.125rem 2.625rem}
@@ -510,12 +483,11 @@ footer p{margin:0}
         <div class="banner-big" id="banner-big"><span class="skel skel-bar lg" style="width:15rem" aria-hidden="true"></span><span class="visually-hidden">Checking free code</span></div>
         <div class="banner-meta">
           <code id="banner-code"></code>
-          <span id="banner-note">verifying live spots…</span>
-          <div class="meter-track" id="banner-meter" aria-hidden="true" hidden><div class="meter-fill" id="banner-meter-fill" style="width:0%"></div></div>
+          <span id="banner-note">verifying code…</span>
         </div>
       </div>
     </div>
-    <a class="banner-cta" id="banner-cta" href="#studio">Claim Now ↓</a>
+    <a class="banner-cta" id="banner-cta" href="#studio">Design Your Board ↓</a>
   </div>
 </div>
 <script>
@@ -527,7 +499,7 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow">No Ad Networks · Player-Owned Trackside Ads</span>
+        <span class="eyebrow">Player-Sponsored Tracks · Zero Pop-Up Ads</span>
         <h1 id="main-heading" tabindex="-1">Put Your Name<br><span class="red">On The Track.</span></h1>
         <p class="lede">Spino Ghost Racing is a free 2D arcade ghost racer with zero pop-up ads. Instead, real people put their handle, brand, or shout right onto the tarmac and trackside billboards — seen by every player racing that circuit.</p>
         <div class="hero-btns">
@@ -623,8 +595,8 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
               <label class="label" for="board-text">Board text</label>
               <span class="char-count" id="text-count" aria-live="off">0 / 24</span>
             </div>
-            <input type="text" id="board-text" name="board_text" class="board-text" maxlength="24" value="YOUR NAME HERE" placeholder="YOUR NAME HERE" required autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" aria-describedby="board-text-hint">
-            <p class="hint" id="board-text-hint">Letters, digits, spaces, and <code>&amp; . - ' ! ?</code>. Screened automatically — goes live in seconds.</p>
+            <input type="text" id="board-text" name="board_text" class="board-text" maxlength="24" value="" placeholder="YOUR PRODUCT OR HANDLE" required autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" aria-describedby="board-text-hint">
+            <p class="hint" id="board-text-hint">Type your product, site, or handle (2–24 chars: letters, digits, spaces, <code>&amp; . - ' ! ?</code>). Screened automatically.</p>
 
             <label class="label" for="sponsor-name">Sponsor credit (optional)</label>
             <input type="text" id="sponsor-name" name="sponsor_name" maxlength="32" placeholder="Shown on long-press in-game (defaults to board text)" autocomplete="nickname" enterkeyhint="done">
@@ -633,8 +605,8 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
           <!-- CLAIM WITH VOUCHER -->
           <div class="panel" id="claim-panel">
             <div class="sec-head">
-              <h3 id="claim-heading">3. Claim Free 7-Day Spot</h3>
-              <span class="pill gold">Auto-Live</span>
+              <h3 id="claim-heading">3. Place on Track</h3>
+              <span class="pill grey">7 Days</span>
             </div>
             <form id="code-form" aria-labelledby="claim-heading" novalidate>
               <label class="label" for="code-input">Voucher code</label>
@@ -653,7 +625,7 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
               <div class="meter-track" id="vu-meter" aria-hidden="true" hidden><div class="meter-fill" id="vu-meter-fill" style="width:0%"></div></div>
             </div>
             <div class="status-line" id="submit-status" role="status" aria-live="polite" aria-atomic="true"></div>
-            <button type="button" class="btn-primary" id="submit-btn" disabled>Enter a Code to Place Live</button>
+            <button type="button" class="btn-primary" id="submit-btn" disabled>Type Your Board Text First</button>
 
             <div class="nocode-box" id="nocode-box">
               <b>Don't have a free code?</b>
@@ -914,9 +886,8 @@ function renderVoucherUrgency(data, errReason = "") {
       const usedUp = /already been used|redeemed/i.test(errReason);
       $("#banner-big").textContent = usedUp ? "ALL FREE SPOTS CLAIMED" : errReason.toUpperCase();
       $("#banner-note").textContent = usedUp
-        ? "Missed this drop? Grab the game free or join Discord for the next one."
+        ? "All spots for this code have been claimed. Grab the game free or check Discord for future drops."
         : errReason;
-      $("#banner-meter").hidden = true;
       $("#banner-cta").textContent = "Get the Game ↓";
       $("#banner-cta").href = "#get-app";
     }
@@ -927,40 +898,31 @@ function renderVoucherUrgency(data, errReason = "") {
   const maxUses = Math.max(left, Number(data.max_uses ?? left));
   const claimed = Math.max(0, maxUses - left);
   const pct = maxUses > 1 ? Math.round((claimed / maxUses) * 100) : 0;
-  const hot = left <= 2 || (maxUses > 1 && left / maxUses <= 0.35);
   const szNote = Number(data.max_size) >= 4 ? "Small 1× or Big 4×" : "Small 1× only";
 
-  const headline = left === 1
-    ? (maxUses > 1
-        ? `LAST <span class="num hi">1 OF ${maxUses}</span> FREE BOARDS LEFT!`
-        : `LAST <span class="num hi">1</span> FREE 7-DAY SPOT READY!`)
-    : maxUses > 1
-      ? `ONLY <span class="num hi">${left} OF ${maxUses}</span> FREE BOARDS LEFT`
-      : `ONLY <span class="num hi">${left}</span> FREE BOARDS LEFT`;
+  const headline = maxUses > 1
+    ? `<span class="num hi">${left} / ${maxUses}</span> free spots remaining`
+    : `<span class="num hi">${left}</span> free ${data.days}-day spot ready`;
 
   banner.hidden = false;
-  banner.className = `code-banner${hot ? " urgent" : ""}`;
+  banner.className = "code-banner";
   $("#banner-code").textContent = data.code;
   $("#banner-big").innerHTML = headline;
-  $("#banner-note").textContent = `${data.days} days · ${szNote}${maxUses > 1 ? ` · ${pct}% claimed` : " · single-use"}`;
-  $("#banner-cta").textContent = "Claim Now ↓";
+  $("#banner-note").textContent = `${data.days} days · ${szNote}${maxUses > 1 ? ` · 1 per person` : " · single-use"}`;
+  $("#banner-cta").textContent = "Design Your Board ↓";
   $("#banner-cta").href = "#studio";
-  if (maxUses > 1) {
-    $("#banner-meter").hidden = false;
-    $("#banner-meter-fill").style.width = `${Math.max(8, pct)}%`;
-  } else {
-    $("#banner-meter").hidden = true;
-  }
 
   box.hidden = false;
-  box.className = `voucher-urgency${hot ? " hot" : ""}`;
-  $("#vu-big").innerHTML = headline;
-  $("#vu-pill").textContent = hot ? "GOING FAST" : `${data.days} DAYS · FREE`;
-  $("#vu-pill").className = hot ? "pill red" : "pill gold";
-  $("#vu-sub").textContent = `${szNote} · First come, first served · Goes live in-game immediately`;
+  box.className = "voucher-urgency";
+  $("#vu-big").innerHTML = maxUses > 1
+    ? `<span class="hi">${left} of ${maxUses}</span> spots remaining`
+    : `<span class="hi">${left}</span> free spot available`;
+  $("#vu-pill").textContent = `${data.days} DAYS · FREE`;
+  $("#vu-pill").className = "pill gold";
+  $("#vu-sub").textContent = `${szNote} · 1 per person · stays on track for ${data.days} days`;
   if (maxUses > 1) {
     $("#vu-meter").hidden = false;
-    $("#vu-meter-fill").style.width = `${Math.max(8, pct)}%`;
+    $("#vu-meter-fill").style.width = `${Math.max(4, pct)}%`;
   } else {
     $("#vu-meter").hidden = true;
   }
@@ -1315,26 +1277,35 @@ function renderExistingList() {
   }).join("");
 }
 
+const BLOCKED_PLACEHOLDERS = new Set(["YOUR NAME HERE", "YOUR BRAND HERE", "YOUR PRODUCT", "YOUR PRODUCT OR HANDLE"]);
+const SAMPLE_PREVIEW_TEXT = "YOUR PRODUCT";
+
 function currentBoardText() {
   return cleanText($("#board-text").value);
+}
+
+function isCustomBoardText(text) {
+  return text.length >= 2 && !BLOCKED_PLACEHOLDERS.has(text);
 }
 
 function recomputePreview() {
   const track = state.selectedTrackObj;
   const text = currentBoardText();
+  const isSample = !text;
+  const previewText = text || SAMPLE_PREVIEW_TEXT;
   $("#text-count").textContent = `${text.length} / 24`;
   if (!track) {
     updateSubmitButton();
     return;
   }
 
-  const candidate = text && !state.placedOrderId
+  const candidate = !state.placedOrderId
     ? {
-        text,
+        text: previewText,
         kind: state.kind,
         size: state.size,
         scheme: state.scheme,
-        sponsor: $("#sponsor-name").value.trim() || text,
+        sponsor: $("#sponsor-name").value.trim() || previewText,
       }
     : null;
 
@@ -1344,30 +1315,27 @@ function recomputePreview() {
   const cap = layout.capacity[state.kind] || 0;
   const taken = layout.taken[state.kind] || 0;
   const left = layout.left;
-  const what = state.kind === "billboard" ? "BILLBOARD" : "ROAD";
+  const what = state.kind === "billboard" ? "billboard" : "road";
 
   const roomPill = $("#room-pill");
   const tsBar = $("#track-scarcity");
   tsBar.hidden = false;
-  const low = left > 0 && left <= Math.max(2, Math.floor(cap / 3));
-  tsBar.className = `track-scarcity${left <= 0 ? " full" : low ? " low" : ""}`;
+  tsBar.className = `track-scarcity${left <= 0 ? " full" : ""}`;
   if (left <= 0) {
-    roomPill.textContent = `SOLD OUT (${taken}/${cap})`;
+    roomPill.textContent = `Full (${taken}/${cap})`;
     roomPill.className = "pill red";
-    $("#ts-big").textContent = `SOLD OUT — 0 OF ${cap} ${what} SPOTS LEFT`;
+    $("#ts-big").textContent = `0 of ${cap} ${what} spots open`;
     $("#ts-sub").textContent = `Try switching to ${state.kind === "road" ? "Billboard" : "Road Band"} or pick another track.`;
   } else if (candidate && !layout.fits) {
-    roomPill.textContent = "NO ROOM FOR THIS SIZE";
+    roomPill.textContent = "No room for size";
     roomPill.className = "pill red";
-    $("#ts-big").textContent = `${left} OF ${cap} ${what} SPOT${left === 1 ? "" : "S"} LEFT`;
+    $("#ts-big").innerHTML = `<span class="hi">${left} of ${cap}</span> ${what} spot${left === 1 ? "" : "s"} open`;
     $("#ts-sub").textContent = layout.reason;
   } else {
-    roomPill.textContent = `${left} OF ${cap} ${what} LEFT`;
-    roomPill.className = low ? "pill red" : "pill gold";
-    $("#ts-big").textContent = left === 1
-      ? `LAST 1 OF ${cap} ${what} SPOTS LEFT ON THIS TRACK!`
-      : `ONLY ${left} OF ${cap} ${what} SPOTS LEFT ON THIS TRACK`;
-    $("#ts-sub").textContent = `${taken} taken · each track only fits ${cap} ${state.kind} boards at once`;
+    roomPill.textContent = `${left} of ${cap} open`;
+    roomPill.className = "pill grey";
+    $("#ts-big").innerHTML = `<span class="hi">${left} of ${cap}</span> ${what} spot${left === 1 ? "" : "s"} open`;
+    $("#ts-sub").textContent = `${taken} active · this track fits up to ${cap} ${what} boards`;
   }
   const pipsHtml = [];
   for (let i = 0; i < cap; i++) {
@@ -1382,17 +1350,10 @@ function recomputePreview() {
     $("#zoom-msg").hidden = true;
     const pct = Math.round((placedBoard.i / Math.max(1, track.centre.length)) * 100);
     const kindWord = placedBoard.kind === "billboard" ? `Trackside billboard (${placedBoard.size}×)` : `Painted road band (${placedBoard.size}×)`;
-    $("#spot-desc").innerHTML = `<span style="color:#86efac"><span aria-hidden="true">✓ </span>LIVE NOW:</span> <b>${esc(placedBoard.text)}</b> · ${kindWord}`;
+    $("#spot-desc").innerHTML = `<span style="color:#86efac"><span aria-hidden="true">✓ </span>LIVE:</span> <b>${esc(placedBoard.text)}</b> · ${kindWord}`;
     $("#spot-lap-pct").textContent = `${pct}% around the lap`;
     zoomCv.setAttribute("aria-label", `Close-up of live ${kindWord} reading "${placedBoard.text}" on ${state.selectedTrackName}, at ${pct}% around the lap.`);
     fullCv.setAttribute("aria-label", `Full map of ${state.selectedTrackName} highlighting your live board at ${pct}% around the lap.`);
-  } else if (!candidate) {
-    $("#zoom-msg").textContent = "Type your board text to preview where it lands.";
-    $("#zoom-msg").hidden = false;
-    $("#spot-desc").textContent = "Enter text for your board.";
-    $("#spot-lap-pct").textContent = "";
-    zoomCv.setAttribute("aria-label", `Preview area for ${state.selectedTrackName}. Enter board text to preview placement.`);
-    fullCv.setAttribute("aria-label", `Full map of ${state.selectedTrackName}.`);
   } else if (!layout.fits) {
     $("#zoom-msg").textContent = layout.reason || "No room on this track for that choice.";
     $("#zoom-msg").hidden = false;
@@ -1400,6 +1361,15 @@ function recomputePreview() {
     $("#spot-lap-pct").textContent = "Doesn't fit";
     zoomCv.setAttribute("aria-label", `No available spot on ${state.selectedTrackName}: ${layout.reason}`);
     fullCv.setAttribute("aria-label", `Full map of ${state.selectedTrackName}. Current board choice does not fit.`);
+  } else if (isSample) {
+    $("#zoom-msg").hidden = true;
+    const b = layout.candidateBoard;
+    const pct = Math.round((b.i / Math.max(1, track.centre.length)) * 100);
+    const kindWord = b.kind === "billboard" ? `Trackside billboard (${b.size}×)` : `Painted road band (${b.size}×)`;
+    $("#spot-desc").innerHTML = `<span class="pill grey" style="margin-inline-end:.35rem">Sample</span> ${kindWord} · type your text in Step 2`;
+    $("#spot-lap-pct").textContent = `${pct}% around the lap`;
+    zoomCv.setAttribute("aria-label", `Sample preview of a ${kindWord} on ${state.selectedTrackName}. Type your own board text in Step 2 to see your exact spot.`);
+    fullCv.setAttribute("aria-label", `Full circuit map of ${state.selectedTrackName} showing a sample spot at ${pct}% around the lap.`);
   } else {
     $("#zoom-msg").hidden = true;
     const b = layout.candidateBoard;
@@ -1419,34 +1389,37 @@ function recomputePreview() {
 function updateSubmitButton() {
   const btn = $("#submit-btn");
   const text = currentBoardText();
+  const validText = isCustomBoardText(text);
   const ready = Boolean(
     !state.submitting &&
     state.voucher &&
     state.selectedTrackObj &&
-    text.length > 0 &&
+    validText &&
     state.layout?.fits
   );
   btn.disabled = !ready;
   if (state.submitting) {
     btn.textContent = "Placing board…";
-  } else if (!state.voucher) {
-    btn.textContent = "Enter a Code to Place Live";
   } else if (!state.selectedTrackObj) {
     btn.textContent = "Select a track first";
   } else if (!text) {
-    btn.textContent = "Type board text";
+    btn.textContent = "Type your board text first";
+  } else if (!validText) {
+    btn.textContent = text.length < 2 ? "Enter at least 2 characters" : "Enter your own product or name";
+  } else if (!state.voucher) {
+    btn.textContent = "Enter a code to place";
   } else if (!state.layout?.fits) {
     btn.textContent = "No room here — adjust board";
   } else {
-    btn.textContent = `Place Board Live (${state.voucher.days} Days · Free)`;
+    btn.textContent = `Place Board on Track (${state.voucher.days} Days)`;
   }
 }
 
 // ------------------------------------------------------------------ Submit redemption
 
 async function submitBoard() {
-  if (state.submitting || !state.voucher || !state.selectedTrackObj || !state.layout?.fits) return;
   const text = currentBoardText();
+  if (state.submitting || !state.voucher || !state.selectedTrackObj || !isCustomBoardText(text) || !state.layout?.fits) return;
   const sponsor = $("#sponsor-name").value.trim() || text;
   const statusEl = $("#submit-status");
   state.submitting = true;
@@ -1516,6 +1489,11 @@ async function submitBoard() {
 
 $("#hero-design-cta").addEventListener("click", () => {
   setTimeout(() => $("#board-text")?.focus({ preventScroll: true }), 450);
+});
+$("#banner-cta").addEventListener("click", () => {
+  if ($("#banner-cta").getAttribute("href") === "#studio") {
+    setTimeout(() => $("#board-text")?.focus({ preventScroll: true }), 450);
+  }
 });
 $("#code-form").addEventListener("submit", (e) => {
   e.preventDefault();
