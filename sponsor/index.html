@@ -33,11 +33,15 @@
 <link rel="preconnect" href="https://cjktrgmnchyllpdebudj.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cjktrgmnchyllpdebudj.supabase.co">
 <link rel="preload" href="../fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Barlow-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-display:swap;src:url(../fonts/BarlowCondensed-BlackItalic.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial Narrow"),local("Impact"),local("Helvetica Neue");size-adjust:80%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
 @font-face{font-family:"Barlow Condensed Black";font-weight:900;font-style:normal;font-display:swap;src:url(../fonts/BarlowCondensed-Black.ttf) format("truetype")}
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(../fonts/Barlow-Regular.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(../fonts/Barlow-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Barlow Fallback";src:local("Helvetica Neue"),local("Arial"),local("Roboto");size-adjust:96%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
 
 :root{
   --bg:#0f1015; --panel:#171820; --panel-2:#20212b; --ink:#f3f4f6; --soft:#d3d6dc; --dim:#9ea3ad;
@@ -45,9 +49,9 @@
   --red:#e8342f; --red-btn:#d42823; --gold:#f5c518; --green:#22c55e;
   --target-size:2.75rem;
   --in-oklab: ;
-  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-  --board:"Barlow Condensed Black","Barlow Condensed",Impact,sans-serif;
-  --body:"Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --display:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",Impact,sans-serif;
+  --board:"Barlow Condensed Black","Barlow Condensed","Barlow Condensed Fallback",Impact,sans-serif;
+  --body:"Barlow","Barlow Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
 }
 @supports (background:linear-gradient(in oklab,white,black)){
@@ -73,6 +77,7 @@ body{
   margin:0;
   color:var(--ink);
   font:400 1rem/1.5 var(--body);
+  font-size-adjust:from-font;
   overflow-wrap:break-word;
   background:
     radial-gradient(60rem 35rem at 78% 2.5rem,rgba(232,52,47,.25),transparent 62%) no-repeat,
@@ -150,6 +155,10 @@ h1,h2,h3{
   letter-spacing:.008em;
   margin:0;
   text-wrap:balance;
+  font-size-adjust:cap-height from-font;
+}
+@supports not (font-size-adjust:from-font){
+  body{line-height:1.52}
 }
 p,li{text-wrap:pretty}
 .red{color:var(--red)}
@@ -168,7 +177,7 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
 .discord{display:inline-flex;align-items:center;justify-content:center;gap:.4375rem;min-block-size:var(--target-size);min-inline-size:var(--target-size);padding:.5rem .8125rem;border-radius:.625rem;background:#4e5ae6;color:#fff;text-decoration:none;font:600 .875rem/1 var(--body)}
 .discord svg{width:1.125rem;height:1.125rem;fill:currentColor;flex:none}
 .discord:hover{filter:brightness(1.1);box-shadow:0 4px 14px rgba(78,90,230,.38)}
-@media (max-width:32.5rem){.discord span{display:none}.discord{padding:.5rem .6875rem}.brandmark img{width:2.75rem}.brandmark span{font-size:1.1875rem}}
+@media (max-width:34rem){.discord span{display:none}.discord{padding:.5rem .6875rem}.brandmark img{width:2.35rem}.brandmark span{font-size:1.125rem}.nav-cta{padding:.5rem .75rem;font-size:.95rem}.top-in{padding-block:.35rem;gap:.5rem}}
 @media (min-width:56.25rem){.top-in{min-block-size:5.25rem}.brandmark img{width:4rem}.brandmark span{font-size:1.625rem}}
 
 /* VIP CODE / URGENCY BANNER */
@@ -177,6 +186,7 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
   border-block-start:1px solid rgba(245,197,24,.45);
   border-block-end:1px solid rgba(245,197,24,.35);
   padding-block:.875rem;
+  min-block-size:4.75rem;
 }
 .code-banner.urgent{
   background:linear-gradient(95deg var(--in-oklab),rgba(232,52,47,.38),rgba(232,52,47,.18) 55%,rgba(245,197,24,.22));
@@ -212,7 +222,7 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
 .code-banner.urgent .banner-big .num{color:#ff8580}
 .banner-meta{font:600 .875rem/1.35 var(--body);color:var(--soft);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-block-start:.2rem}
 .code-banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,16,21,.86);color:var(--gold);padding:.1875rem .5rem;border-radius:.375rem;border:1px solid rgba(245,197,24,.45);font-size:.8125rem}
-.banner-cta{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--target-size);background:var(--gold);color:#0f1015;text-decoration:none;padding:.625rem 1.125rem;border-radius:.625rem;font:900 italic 1.1875rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.banner-cta{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--target-size);min-inline-size:9.5rem;background:var(--gold);color:#0f1015;text-decoration:none;padding:.625rem 1.125rem;border-radius:.625rem;font:900 italic 1.1875rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
 .banner-cta:hover{filter:brightness(1.06);box-shadow:0 4px 16px rgba(245,197,24,.35)}
 .code-banner.urgent .banner-cta{background:var(--red-btn);color:#fff}
 .meter-track{width:min(13.75rem,100%);height:.5rem;border-radius:999px;background:rgba(15,16,21,.75);overflow:hidden;border:1px solid rgba(255,255,255,.18)}
@@ -228,7 +238,7 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
 .vu-sub{font:600 .8125rem/1.4 var(--body);color:var(--soft);margin-block-start:.375rem}
 .voucher-urgency .meter-track{width:100%;margin-block-start:.5625rem;height:.5625rem}
 
-.track-scarcity{margin-block-end:.75rem;padding:.75rem .9375rem;border-radius:.8125rem;background:#111219;border:1px solid rgba(245,197,24,.36);display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.track-scarcity{margin-block-end:.75rem;padding:.75rem .9375rem;border-radius:.8125rem;background:#111219;border:1px solid rgba(245,197,24,.36);display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;min-block-size:4.75rem}
 .track-scarcity.low{border-color:rgba(232,52,47,.65);background:rgba(232,52,47,.12)}
 .track-scarcity.full{border-color:rgba(232,52,47,.78);background:rgba(232,52,47,.18)}
 .ts-big{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.375rem,1.05rem + 1.2vw,1.75rem);line-height:1.05;text-transform:uppercase;color:var(--gold);letter-spacing:.01em}
@@ -347,17 +357,17 @@ input.board-text{font-family:var(--board);font-size:max(1.3125rem,1em);letter-sp
 
 /* PICKER LIST */
 .search-wrap{margin-block-start:.625rem}
-.list{max-block-size:14rem;overflow-y:auto;margin-block-start:.5rem;display:flex;flex-direction:column;gap:.375rem;padding-inline-end:.125rem}
-.item{appearance:none;width:100%;text-align:start;background:#111219;border:1px solid var(--edge);border-radius:.6875rem;padding:.5625rem .75rem;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:.1875rem}
+.list{height:15.5rem;overflow-y:auto;margin-block-start:.5rem;display:grid;grid-auto-rows:max-content;align-content:start;gap:.375rem;padding-inline-end:.25rem}
+.item{appearance:none;flex:none;width:100%;text-align:start;background:#111219;border:1px solid var(--edge);border-radius:.6875rem;padding:.625rem .75rem;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:.25rem}
 .item:hover{border-color:var(--control-edge);background:#151721}
 .item.on{border-color:var(--gold);background:rgba(245,197,24,.10)}
 .item-top{display:flex;align-items:center;gap:.4375rem;flex-wrap:wrap}
-.item-name{font:600 .9375rem/1.25 var(--body);color:#fff}
-.item-meta{font-size:.8125rem;color:var(--dim);display:flex;gap:.625rem;flex-wrap:wrap}
+.item-name{font:600 .9375rem/1.3 var(--body);color:#fff}
+.item-meta{font-size:.8125rem;line-height:1.3;color:var(--dim);display:flex;gap:.625rem;flex-wrap:wrap}
 .stages-box{margin-block-start:.625rem;padding:.625rem;border-radius:.75rem;background:#111219;border:1px solid var(--edge)}
 .stages-box .label{margin-block-start:0}
-.stage-list{display:flex;flex-direction:column;gap:.375rem}
-.stage-btn{appearance:none;width:100%;text-align:start;background:var(--panel);border:1px solid var(--edge);border-radius:.5625rem;padding:.5625rem .625rem;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.5rem;font:600 .875rem/1.25 var(--body)}
+.stage-list{display:grid;grid-auto-rows:max-content;align-content:start;gap:.375rem}
+.stage-btn{appearance:none;flex:none;width:100%;text-align:start;background:var(--panel);border:1px solid var(--edge);border-radius:.5625rem;padding:.625rem .6875rem;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.5rem;font:600 .875rem/1.3 var(--body)}
 .stage-btn:hover:not(:disabled){border-color:var(--control-edge)}
 .stage-btn.on{border-color:var(--gold);background:rgba(245,197,24,.12)}
 .stage-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -401,12 +411,10 @@ input.board-text{font-family:var(--board);font-size:max(1.3125rem,1em);letter-sp
 .share-x{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;min-block-size:var(--target-size);padding:.6875rem .9375rem;border-radius:.6875rem;background:#0a0b0e;border:1px solid var(--control-edge);color:#fff;text-decoration:none;font:600 .875rem/1 var(--body)}
 .share-x:hover{border-color:#fff}
 
-/* APP CONVERSION BAND (BELOW THE FOLD: DEFERRED RENDERING) */
+/* APP CONVERSION BAND */
 .app-band{
   padding-block:2.25rem 4.5rem;
   border-block-start:1px solid var(--edge);
-  content-visibility:auto;
-  contain-intrinsic-size:auto none auto 38rem;
 }
 .app-grid{display:grid;gap:2.125rem;align-items:center}
 .app-copy h2{font-size:clamp(2.125rem,1.3rem + 3.6vw,3.5rem);line-height:.92;margin-block-end:.875rem}
@@ -488,9 +496,12 @@ footer p{margin:0}
         </div>
       </div>
     </div>
-    <a class="banner-cta" id="banner-cta" href="#studio">Claim Your Spot ↓</a>
+    <a class="banner-cta" id="banner-cta" href="#studio">Claim Now ↓</a>
   </div>
 </div>
+<script>
+try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b=document.getElementById("code-banner");document.getElementById("banner-code").textContent=c.trim().toUpperCase();b.hidden=false;}}catch(e){}
+</script>
 
 <main>
   <!-- HERO -->
@@ -657,9 +668,9 @@ footer p{margin:0}
               <a class="race-link" id="race-track-link" href="#get-app" hidden>Race this track →</a>
             </div>
 
-            <div class="track-scarcity" id="track-scarcity" hidden>
+            <div class="track-scarcity" id="track-scarcity">
               <div>
-                <div class="ts-big" id="ts-big">—</div>
+                <div class="ts-big" id="ts-big">CHECKING LIVE TRACK SPOTS…</div>
                 <div class="ts-sub" id="ts-sub">Limited physical spots per track · first come, first served</div>
               </div>
               <div class="pips" id="ts-pips" aria-hidden="true"></div>
@@ -673,7 +684,7 @@ footer p{margin:0}
               </div>
               <div class="canvas-card">
                 <canvas id="cv-full" role="img" aria-label="Full circuit map showing where your board stands"></canvas>
-                <span class="canvas-tag" aria-hidden="true">Full circuit · beacon = your board</span>
+                <span class="canvas-tag" aria-hidden="true">Full circuit · your spot</span>
                 <div class="canvas-msg" id="full-msg" hidden></div>
               </div>
             </div>
@@ -993,6 +1004,15 @@ function syncSizeAvailability() {
 // ------------------------------------------------------------------ Catalog loading
 
 async function loadCatalog() {
+  const params = new URLSearchParams(location.search);
+  const paramCode = params.get("code");
+  if (paramCode && paramCode.trim()) {
+    const cleanC = paramCode.trim().toUpperCase();
+    $("#code-input").value = cleanC;
+    $("#banner-code").textContent = cleanC;
+    $("#code-banner").hidden = false;
+    checkVoucher();
+  }
   try {
     const [dailyRows, feedRows, cupRows] = await Promise.all([
       rpc("daily", {}).catch(() => []),
@@ -1015,15 +1035,6 @@ async function loadCatalog() {
     state.cups = (Array.isArray(cupRows) ? cupRows : []).filter((c) => Array.isArray(c.stages) && c.stages.length > 0);
     renderPickerList();
 
-    const params = new URLSearchParams(location.search);
-    const paramCode = params.get("code");
-    if (paramCode) {
-      const cleanC = paramCode.trim().toUpperCase();
-      $("#code-input").value = cleanC;
-      $("#banner-code").textContent = cleanC;
-      $("#code-banner").hidden = false;
-      checkVoucher();
-    }
     const paramCup = params.get("cup");
     const paramTrack = params.get("track");
     if (paramCup) {
@@ -1624,7 +1635,7 @@ if (document.fonts && document.fonts.ready) {
         hydrateMedia();
         obs.unobserve(v);
       }
-    }, { rootMargin: "200px 0px" }).observe(v);
+    }, { rootMargin: "400px 0px" }).observe(v);
   }
 
   const syncReducedMotion = (prefersReduced) => {
