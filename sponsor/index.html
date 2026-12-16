@@ -275,6 +275,9 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
 .sec-head h3{font-size:1.3125rem;line-height:1.05}
 .label{display:block;font:600 .75rem/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-block:.875rem .4375rem}
 .label:first-child{margin-block-start:0}
+.label-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-block:.875rem .4375rem}
+.label-row .label{margin:0}
+.char-count{font:600 .75rem/1.2 var(--body);color:var(--soft)}
 
 /* PILLS & FORM CONTROLS */
 .pill{display:inline-flex;align-items:center;gap:.3125rem;padding:.25rem .625rem;border-radius:999px;font:600 .75rem/1.2 var(--body);letter-spacing:.05em;text-transform:uppercase}
@@ -306,7 +309,7 @@ input[type="text"],input[type="search"]{
 input[type="text"]::placeholder,input[type="search"]::placeholder{color:#8f95a3}
 input[type="text"]:focus,input[type="search"]:focus{border-color:var(--gold)}
 input[aria-invalid="true"]{border-color:#ff6b66}
-.board-fixed{background:#111219;color:#fff;border:1px solid var(--edge);border-radius:.625rem;padding:.6875rem .75rem;min-block-size:var(--target-size);font-family:var(--board);font-size:1.3125rem;line-height:1.25;letter-spacing:.03em;text-transform:uppercase}
+input.board-text{font-family:var(--board);font-size:max(1.3125rem,1em);letter-spacing:.03em;text-transform:uppercase}
 .row{display:flex;gap:.5rem;align-items:stretch}
 .row > input{flex:1;min-inline-size:0}
 .btn-sm{appearance:none;border:1px solid var(--control-edge);background:var(--panel-2);color:#fff;border-radius:.625rem;padding:.6875rem .875rem;font:600 .875rem/1.2 var(--body);cursor:pointer;white-space:nowrap}
@@ -484,7 +487,7 @@ footer p{margin:0}
         </div>
       </div>
     </div>
-    <a class="banner-cta" id="banner-cta" href="#studio">Pick Your Spot ↓</a>
+    <a class="banner-cta" id="banner-cta" href="#studio">Design Your Board ↓</a>
   </div>
 </div>
 <script>
@@ -588,9 +591,12 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
               <button type="button" data-scheme="2" aria-pressed="false"><span class="swatch" aria-hidden="true" style="background:#1a57b8"></span>Ocean</button>
             </div>
 
-            <span class="label" id="board-text-label">Board text</span>
-            <div class="board-fixed" id="board-text" role="group" aria-labelledby="board-text-label" aria-describedby="board-text-hint">SGR</div>
-            <p class="hint" id="board-text-hint">Free boards say SGR. To put your own words on a board, sponsor it in the app.</p>
+            <div class="label-row">
+              <label class="label" for="board-text">Board text</label>
+              <span class="char-count" id="text-count" aria-live="off">0 / 24</span>
+            </div>
+            <input type="text" id="board-text" name="board_text" class="board-text" maxlength="24" value="" placeholder="YOUR PRODUCT OR HANDLE" required autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-describedby="board-text-hint">
+            <p class="hint" id="board-text-hint">Type your product, site, or handle (2–24 chars: letters, digits, spaces, <code>&amp; . - ' ! ?</code>). Screened automatically.</p>
           </div>
 
           <!-- CLAIM WITH VOUCHER -->
@@ -616,7 +622,7 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
               <div class="meter-track" id="vu-meter" aria-hidden="true" hidden><div class="meter-fill" id="vu-meter-fill" style="width:0%"></div></div>
             </div>
             <div class="status-line" id="submit-status" role="status" aria-live="polite" aria-atomic="true"></div>
-            <button type="button" class="btn-primary" id="submit-btn" disabled>Select a Track First</button>
+            <button type="button" class="btn-primary" id="submit-btn" disabled>Type Your Board Text First</button>
 
             <div class="nocode-box" id="nocode-box">
               <b>Don't have a free code?</b>
@@ -679,7 +685,7 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
               <span class="pill grey" id="spot-lap-pct"></span>
             </div>
 
-            <p class="hint">Calculated with the exact deterministic slot algorithm shipped in the game. Flip Road/Billboard or Size to preview different straights.</p>
+            <p class="hint">Calculated with the exact deterministic slot algorithm shipped in the game. Flip Road/Billboard, Size, or wording to preview different straights.</p>
 
             <div class="existing-list" id="existing-box" hidden>
               <div>Currently live on this track:</div>
@@ -736,7 +742,7 @@ try{var c=new URLSearchParams(location.search).get("code");if(c&&c.trim()){var b
 <script defer src="../mod/config.js"></script>
 <script type="module">
 import {
-  parseLevel, layoutBoards, renderTrackCanvas,
+  cleanTyping, cleanText, parseLevel, layoutBoards, renderTrackCanvas,
   lapOfOutline
 } from "./boards.js";
 
@@ -900,7 +906,7 @@ function renderVoucherUrgency(data, errReason = "") {
   $("#banner-code").textContent = data.code;
   $("#banner-big").innerHTML = headline;
   $("#banner-note").textContent = `${data.days} days · ${szNote}${maxUses > 1 ? ` · 1 per person` : " · single-use"}`;
-  $("#banner-cta").textContent = "Pick Your Spot ↓";
+  $("#banner-cta").textContent = "Design Your Board ↓";
   $("#banner-cta").href = "#studio";
 
   box.hidden = false;
@@ -1268,13 +1274,25 @@ function renderExistingList() {
   }).join("");
 }
 
-// Every free board says this, credit included; web_sponsor ignores any other
-// text, so the preview shows exactly what will stand.
-const FREE_BOARD_TEXT = "SGR";
+// Every free board is credited to this; web_sponsor ignores any other sponsor.
+const FREE_BOARD_SPONSOR = "SGR";
+const BLOCKED_PLACEHOLDERS = new Set(["YOUR NAME HERE", "YOUR BRAND HERE", "YOUR PRODUCT", "YOUR PRODUCT OR HANDLE"]);
+const SAMPLE_PREVIEW_TEXT = "YOUR PRODUCT";
+
+function currentBoardText() {
+  return cleanText($("#board-text").value);
+}
+
+function isCustomBoardText(text) {
+  return text.length >= 2 && !BLOCKED_PLACEHOLDERS.has(text);
+}
 
 function recomputePreview() {
   const track = state.selectedTrackObj;
-  const previewText = FREE_BOARD_TEXT;
+  const text = currentBoardText();
+  const isSample = !text;
+  const previewText = text || SAMPLE_PREVIEW_TEXT;
+  $("#text-count").textContent = `${text.length} / 24`;
   if (!track) {
     updateSubmitButton();
     return;
@@ -1286,7 +1304,7 @@ function recomputePreview() {
         kind: state.kind,
         size: state.size,
         scheme: state.scheme,
-        sponsor: previewText,
+        sponsor: FREE_BOARD_SPONSOR,
       }
     : null;
 
@@ -1342,6 +1360,15 @@ function recomputePreview() {
     $("#spot-lap-pct").textContent = "Doesn't fit";
     zoomCv.setAttribute("aria-label", `No available spot on ${state.selectedTrackName}: ${layout.reason}`);
     fullCv.setAttribute("aria-label", `Full map of ${state.selectedTrackName}. Current board choice does not fit.`);
+  } else if (isSample) {
+    $("#zoom-msg").hidden = true;
+    const b = layout.candidateBoard;
+    const pct = Math.round((b.i / Math.max(1, track.centre.length)) * 100);
+    const kindWord = b.kind === "billboard" ? `Trackside billboard (${b.size}×)` : `Painted road band (${b.size}×)`;
+    $("#spot-desc").innerHTML = `<span class="pill grey" style="margin-inline-end:.35rem">Sample</span> ${kindWord} · type your text in Step 2`;
+    $("#spot-lap-pct").textContent = `${pct}% around the lap`;
+    zoomCv.setAttribute("aria-label", `Sample preview of a ${kindWord} on ${state.selectedTrackName}. Type your own board text in Step 2 to see your exact spot.`);
+    fullCv.setAttribute("aria-label", `Full circuit map of ${state.selectedTrackName} showing a sample spot at ${pct}% around the lap.`);
   } else {
     $("#zoom-msg").hidden = true;
     const b = layout.candidateBoard;
@@ -1360,10 +1387,13 @@ function recomputePreview() {
 
 function updateSubmitButton() {
   const btn = $("#submit-btn");
+  const text = currentBoardText();
+  const validText = isCustomBoardText(text);
   const ready = Boolean(
     !state.submitting &&
     state.voucher &&
     state.selectedTrackObj &&
+    validText &&
     state.layout?.fits
   );
   btn.disabled = !ready;
@@ -1371,6 +1401,10 @@ function updateSubmitButton() {
     btn.textContent = "Placing board…";
   } else if (!state.selectedTrackObj) {
     btn.textContent = "Select a track first";
+  } else if (!text) {
+    btn.textContent = "Type your board text first";
+  } else if (!validText) {
+    btn.textContent = text.length < 2 ? "Enter at least 2 characters" : "Enter your own product or name";
   } else if (!state.voucher) {
     btn.textContent = "Enter a code to place";
   } else if (!state.layout?.fits) {
@@ -1383,10 +1417,11 @@ function updateSubmitButton() {
 // ------------------------------------------------------------------ Submit redemption
 
 async function submitBoard() {
-  if (state.submitting || !state.voucher || !state.selectedTrackObj || !state.layout?.fits) return;
+  const text = currentBoardText();
+  if (state.submitting || !state.voucher || !state.selectedTrackObj || !isCustomBoardText(text) || !state.layout?.fits) return;
   const statusEl = $("#submit-status");
   state.submitting = true;
-  setStatus(statusEl, "warn", "Placing your board…");
+  setStatus(statusEl, "warn", "Screening text & placing your board…");
   updateSubmitButton();
 
   try {
@@ -1397,6 +1432,7 @@ async function submitBoard() {
       kind: state.kind,
       size: state.size,
       scheme: state.scheme,
+      text,
     });
     if (!data.ok) {
       setStatus(statusEl, "err", data.reason || "Could not place board.");
@@ -1408,10 +1444,10 @@ async function submitBoard() {
     const where = state.selectedCup
       ? `${state.selectedTrackName} (${state.selectedCup.name} · Stage ${state.selectedStageIdx + 1})`
       : state.selectedTrackName;
-    $("#success-copy").textContent = `Your board is standing on ${where} until ${expDate}. Open Spino Ghost Racing on your phone to drive past it — everyone racing this track sees it.`;
+    $("#success-copy").textContent = `"${text}" is now standing on ${where} until ${expDate}. Open Spino Ghost Racing on your phone to drive past it — everyone racing this track sees your board.`;
 
     $("#open-game-link").href = appUriForCurrent();
-    const tweetText = `Just put a board trackside on ${state.selectedTrackName} in Spino Ghost Racing — come race past it!`;
+    const tweetText = `Just put "${text}" trackside on ${state.selectedTrackName} in Spino Ghost Racing — come race past it!`;
     $("#share-x-link").href = `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(deepLinkForCurrent())}`;
     $("#success-card").hidden = false;
     $("#success-heading")?.focus({ preventScroll: false });
@@ -1448,6 +1484,14 @@ async function submitBoard() {
 
 // ------------------------------------------------------------------ Event wiring
 
+$("#hero-design-cta").addEventListener("click", () => {
+  setTimeout(() => $("#board-text")?.focus({ preventScroll: true }), 450);
+});
+$("#banner-cta").addEventListener("click", () => {
+  if ($("#banner-cta").getAttribute("href") === "#studio") {
+    setTimeout(() => $("#board-text")?.focus({ preventScroll: true }), 450);
+  }
+});
 $("#code-form").addEventListener("submit", (e) => {
   e.preventDefault();
   checkVoucher();
@@ -1511,6 +1555,20 @@ $("#scheme-seg").addEventListener("click", (e) => {
   state.scheme = Number(b.dataset.scheme);
   syncPressed($("#scheme-seg"), (x) => x === b);
   recomputePreview();
+});
+
+let repriceTimer = 0;
+$("#board-text").addEventListener("input", (e) => {
+  state.placedOrderId = "";
+  const el = e.target;
+  const cleaned = cleanTyping(el.value);
+  if (cleaned !== el.value) {
+    const pos = el.selectionStart || cleaned.length;
+    el.value = cleaned;
+    el.setSelectionRange(Math.min(pos, cleaned.length), Math.min(pos, cleaned.length));
+  }
+  clearTimeout(repriceTimer);
+  repriceTimer = setTimeout(recomputePreview, 80);
 });
 
 $("#submit-btn").addEventListener("click", submitBoard);
