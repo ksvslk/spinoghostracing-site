@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free car pack – Spino Ghost Racing</title>
-<meta name="description" content="Get a free code for the Spino Ghost Racing car pack: every car shape and colour in the game. One code per person while they last.">
+<meta name="description" content="A Christmas gift: a free code for the Spino Ghost Racing car pack. Every car shape and colour, and the sleigh too. One code per person.">
 <link rel="canonical" href="https://spinoghostracing.com/gift/">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0f1015">
@@ -12,14 +12,15 @@
 <meta property="og:site_name" content="Spino Ghost Racing">
 <meta property="og:url" content="https://spinoghostracing.com/gift/">
 <meta property="og:title" content="Free car pack for Spino Ghost Racing">
-<meta property="og:description" content="Every car shape and colour in the game. Grab a code, one per person, while they last.">
-<meta property="og:image" content="https://spinoghostracing.com/assets/og.jpg">
+<meta property="og:description" content="Every car shape and colour, and the sleigh too. One code per person.">
+<meta property="og:image" content="https://spinoghostracing.com/gift/og.jpg">
+<meta property="og:image:alt" content="Spino Ghost Racing's cars and the reindeer sleigh lined up on a starting grid, next to the words Free car pack">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free car pack for Spino Ghost Racing">
-<meta name="twitter:description" content="Every car shape and colour in the game. Grab a code, one per person, while they last.">
-<meta name="twitter:image" content="https://spinoghostracing.com/assets/og.jpg">
+<meta name="twitter:description" content="Every car shape and colour, and the sleigh too. One code per person.">
+<meta name="twitter:image" content="https://spinoghostracing.com/gift/og.jpg">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -70,9 +71,37 @@ header{padding-block-start:env(safe-area-inset-top,0px)}
 .brandmark span{font:900 italic 1.25rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .red{color:var(--red)}
 
-main{flex:1;padding-block:.5rem 3rem}
+main{flex:1;padding-block:.25rem 3rem}
+.kicker{font:900 italic 1.375rem/1 var(--display);text-transform:uppercase;letter-spacing:.03em;color:var(--gold);margin:0 0 .375rem}
 h1{font:900 italic clamp(2.6rem,1.8rem + 4vw,3.6rem)/.92 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 .875rem}
-.lede{color:var(--soft);font-size:1.0625rem;margin:0 0 1.5rem}
+.lede{color:var(--soft);font-size:1.0625rem;margin:0 0 1.25rem}
+
+/* THE SHOWROOM: the pack's real cars, drawn by the game (godot/tools/shot_carpack.gd),
+   lined up on a grid under a chequered line, the sleigh in the middle. */
+.show{
+  position:relative;overflow:hidden;border-radius:1.25rem;margin:0 0 1rem;
+  aspect-ratio:2/1;max-block-size:18rem;inline-size:100%;
+  background:
+    radial-gradient(70% 80% at 50% 62%,rgba(232,52,47,.34),transparent 70%),
+    radial-gradient(40% 50% at 50% 100%,rgba(245,197,24,.12),transparent 70%),
+    linear-gradient(#191a22,#121319);
+  box-shadow:0 22px 50px -26px rgba(0,0,0,.9);
+}
+.show::before{ /* the line they race to: two rows of squares */
+  --q:clamp(.4rem,1.35vw,.55rem);
+  content:"";position:absolute;inset-inline:0;inset-block-start:10%;block-size:calc(var(--q) * 2);opacity:.85;
+  background:conic-gradient(#e9eaee 90deg,#1b1c24 90deg 180deg,#e9eaee 180deg 270deg,#1b1c24 270deg) 0 0/calc(var(--q) * 2) calc(var(--q) * 2);
+}
+.lineup{position:absolute;inset:auto 3% 5% 3%;block-size:76%;display:flex;align-items:flex-end;justify-content:center}
+.lineup img{inline-size:13.2%;filter:drop-shadow(0 .6rem .55rem rgba(0,0,0,.6));translate:0 var(--y,0)}
+.lineup img:nth-child(odd){--y:-9%}
+.lineup .sleigh{inline-size:13.2%;--y:0%;margin-inline:1.5%}
+@media (prefers-reduced-motion:no-preference){
+  .lineup img{animation:idle 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i,0) * -.37s)}
+  @keyframes idle{to{translate:0 calc(var(--y,0%) - 1.6%)}}
+}
+.perks{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1.5rem;padding:0}
+.perks li{background:var(--panel-2);border-radius:999px;padding:.4rem .85rem;font:600 .8125rem/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 
 .card{background:var(--panel);border-radius:1.125rem;padding:1.25rem;box-shadow:0 18px 40px -22px rgba(0,0,0,.8)}
 .card + .card{margin-block-start:1rem}
@@ -81,13 +110,19 @@ h1{font:900 italic clamp(2.6rem,1.8rem + 4vw,3.6rem)/.92 var(--display);text-tra
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:.625rem}
 .pick button{
   appearance:none;border:0;border-radius:.875rem;cursor:pointer;
-  background:var(--panel-2);color:var(--ink);padding:.875rem .5rem;
-  font:900 italic 1.25rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em;
+  background:var(--panel-2);color:var(--ink);padding:.95rem .75rem .85rem;text-align:start;
+  font:900 italic clamp(1.05rem,.85rem + 1vw,1.25rem)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;
   box-shadow:inset 0 0 0 3px transparent;
 }
 .pick button[aria-pressed="true"]{background:#2a2b36;box-shadow:inset 0 0 0 3px var(--gold);color:#fff}
 .pick button:disabled{opacity:.45;cursor:not-allowed}
-.pick small{display:block;font:600 .75rem/1.2 var(--body);font-style:normal;text-transform:none;letter-spacing:0;color:var(--dim);margin-block-start:.3rem}
+.pick small{display:block;font:600 .8125rem/1.2 var(--body);font-style:normal;text-transform:none;letter-spacing:0;color:var(--soft);margin-block-start:.5rem;min-block-size:1.2em}
+.pick small b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{display:block;block-size:.375rem;border-radius:999px;background:#0b0c10;margin-block-start:.45rem;overflow:hidden}
+.bar i{display:block;block-size:100%;inline-size:var(--fill,0%);border-radius:inherit;background:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:inline-size 500ms ease-out}}
+.pick button.low .bar i{background:var(--red)}
+.note{font-size:.875rem;color:var(--dim);margin:.625rem 0 0}
 
 .btn{
   display:flex;align-items:center;justify-content:center;width:100%;min-block-size:3.25rem;
@@ -139,15 +174,34 @@ footer p{margin:0}
 
 <main>
   <div class="wrap">
+    <p class="kicker">A Christmas gift</p>
     <h1>Free car pack</h1>
-    <p class="lede">Every car shape and colour in Spino Ghost Racing, yours for free. One code per person, while they last.</p>
+    <p class="lede">Every car shape and colour in Spino Ghost Racing, and the sleigh too. One code per person.</p>
+
+    <div class="show" role="img" aria-label="The cars in the pack lined up on a starting grid, with the reindeer sleigh in the middle">
+      <div class="lineup">
+        <img src="cars/tractor.webp" width="278" height="344" alt="" style="--i:0">
+        <img src="cars/rally.webp" width="278" height="344" alt="" style="--i:1">
+        <img src="cars/indy.webp" width="278" height="344" alt="" style="--i:2">
+        <img class="sleigh" src="cars/sleigh.webp" width="278" height="717" alt="" style="--i:3">
+        <img src="cars/gt.webp" width="278" height="344" alt="" style="--i:4">
+        <img src="cars/kart.webp" width="278" height="344" alt="" style="--i:5">
+        <img src="cars/classic.webp" width="278" height="344" alt="" style="--i:6">
+      </div>
+    </div>
+    <ul class="perks" aria-label="In the pack">
+      <li>Every car shape</li>
+      <li>Any colour</li>
+      <li>The sleigh</li>
+    </ul>
 
     <section class="card" id="ask" aria-labelledby="ask-label">
       <p class="label" id="ask-label">Your phone</p>
       <div class="pick" role="group" aria-label="Your phone">
-        <button type="button" id="pick-apple" data-store="apple" aria-pressed="false">iPhone · iPad<small>iOS 16.3 or later</small></button>
-        <button type="button" id="pick-play" data-store="play" aria-pressed="false">Android<small>Google Play</small></button>
+        <button type="button" id="pick-apple" data-store="apple" aria-pressed="false">iPhone · iPad<small id="left-apple">&nbsp;</small><span class="bar" aria-hidden="true"><i></i></span></button>
+        <button type="button" id="pick-play" data-store="play" aria-pressed="false">Android<small id="left-play">&nbsp;</small><span class="bar" aria-hidden="true"><i></i></span></button>
       </div>
+      <p class="note" id="note-apple" hidden>iPhone and iPad need iOS 16.3 or later.</p>
       <button type="button" class="btn" id="get" disabled>Get my code</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </section>
@@ -233,9 +287,23 @@ footer p{margin:0}
     statusEl.textContent = text || "";
     statusEl.className = "status" + (kind ? " " + kind : "");
   }
+  // THE COUNTER: what each phone has left of what the page had (50 each).
+  function count(c) {
+    if (!c || !c.left || !c.of) return;
+    for (const k of ["apple", "play"]) {
+      const left = Math.max(0, Number(c.left[k]) || 0);
+      const of = Math.max(0, Number(c.of[k]) || 0);
+      if (!of) continue;
+      $("left-" + k).innerHTML = left ? "<b>" + left + "</b> of " + of + " left" : "All gone";
+      picks[k].querySelector(".bar i").style.setProperty("--fill", (100 * left / of).toFixed(1) + "%");
+      picks[k].classList.toggle("low", left > 0 && left <= Math.max(5, Math.round(of / 10)));
+      if (!left) { open[k] = false; picks[k].disabled = true; }
+    }
+  }
   function choose(s) {
     store = s;
     for (const [k, b] of Object.entries(picks)) b.setAttribute("aria-pressed", String(k === s));
+    $("note-apple").hidden = s !== "apple";
     getBtn.disabled = !s || !open[s];
     if (s && !open[s]) say("The codes for this phone are all gone. Thanks for coming by.", "warn");
     else say("");
@@ -267,6 +335,7 @@ footer p{margin:0}
     say("Getting your code…");
     try {
       const { status, data } = await call({ action: "claim", store, token: token() });
+      count(data && data.counts);
       if (status === 200 && data.ok && data.code) {
         keep({ code: data.code, url: data.url, store: data.store });
         say("");
@@ -324,6 +393,7 @@ footer p{margin:0}
     open = { apple: data.apple === true, play: data.play === true };
     picks.apple.disabled = !open.apple;
     picks.play.disabled = !open.play;
+    count(data);
     if (!open.apple && !open.play) {
       say("All the codes are gone. Thanks for coming by, and see you on the track.", "warn");
       getBtn.disabled = true;
